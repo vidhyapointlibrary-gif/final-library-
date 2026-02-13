@@ -194,13 +194,63 @@ class AdminAPITester:
             return False
             
         new_status = "suspended" if current_status != "suspended" else "active"
-        success, response = self.run_test(
-            f"Toggle Manager Status to {new_status}",
-            "PATCH",
-            f"admin/managers/{manager_id}/status",
-            200,
-            data={"status": new_status}
-        )
+        
+        # Use query parameter for status
+        url = f"{self.api_url}/admin/managers/{manager_id}/status?status={new_status}"
+        headers = {'Content-Type': 'application/json'}
+        if self.admin_token:
+            headers['Authorization'] = f'Bearer {self.admin_token}'
+
+        self.tests_run += 1
+        print(f"\n🔍 Testing Toggle Manager Status to {new_status}...")
+        print(f"   URL: {url}")
+        
+        try:
+            response = requests.patch(url, headers=headers)
+            success = response.status_code == 200
+            if success:
+                self.tests_passed += 1
+                print(f"✅ Passed - Status: {response.status_code}")
+                print(f"   ✓ Status changed to: {new_status}")
+                
+                # Toggle back to original status
+                url2 = f"{self.api_url}/admin/managers/{manager_id}/status?status={current_status}"
+                self.tests_run += 1
+                print(f"\n🔍 Testing Toggle Manager Status back to {current_status}...")
+                print(f"   URL: {url2}")
+                response2 = requests.patch(url2, headers=headers)
+                success2 = response2.status_code == 200
+                if success2:
+                    self.tests_passed += 1
+                    print(f"✅ Passed - Status: {response2.status_code}")
+                    print(f"   ✓ Status restored to: {current_status}")
+                else:
+                    print(f"❌ Failed - Expected 200, got {response2.status_code}")
+                    self.failed_tests.append({
+                        "test": f"Toggle Manager Status back to {current_status}",
+                        "expected": 200,
+                        "actual": response2.status_code,
+                        "response": response2.text[:200]
+                    })
+                return success2
+            else:
+                print(f"❌ Failed - Expected 200, got {response.status_code}")
+                print(f"   Response: {response.text[:200]}")
+                self.failed_tests.append({
+                    "test": f"Toggle Manager Status to {new_status}",
+                    "expected": 200,
+                    "actual": response.status_code,
+                    "response": response.text[:200]
+                })
+                return False
+
+        except Exception as e:
+            print(f"❌ Failed - Error: {str(e)}")
+            self.failed_tests.append({
+                "test": f"Toggle Manager Status to {new_status}",
+                "error": str(e)
+            })
+            return False
         if success:
             print(f"   ✓ Status changed to: {new_status}")
             
