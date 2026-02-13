@@ -68,7 +68,7 @@ import {
   DialogTitle,
 } from '../../components/ui/dialog';
 
-export default function StaffExpenseManagement({ onAddStaff, onViewStaffProfile }) {
+export default function StaffExpenseManagement({ onAddStaff, onViewStaffProfile, onViewNetIncome }) {
   const [staff, setStaff] = useState([]);
   const [expenses, setExpenses] = useState([]);
   const [wifiPlans, setWifiPlans] = useState([]);
