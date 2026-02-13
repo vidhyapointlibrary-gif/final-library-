@@ -121,11 +121,16 @@ export const adminManagersAPI = {
     link.remove();
     window.URL.revokeObjectURL(url);
   },
+  
+  getActivity: async (managerId, params = {}) => {
+    const response = await adminApi.get(`/admin/managers/${managerId}/activity`, { params });
+    return response.data;
+  },
 };
 
 export const adminActivityAPI = {
-  getLogs: async (limit = 50) => {
-    const response = await adminApi.get('/admin/activity-logs', { params: { limit } });
+  getLogs: async (params = {}) => {
+    const response = await adminApi.get('/admin/activity-logs', { params });
     return response.data;
   },
 };
