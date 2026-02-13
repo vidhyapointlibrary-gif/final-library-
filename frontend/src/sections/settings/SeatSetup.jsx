@@ -208,8 +208,6 @@ export default function SeatSetup() {
     try {
       const formData = new FormData();
       formData.append('file', file);
-      formData.append('gridRows', gridConfig.rows);
-      formData.append('gridCols', gridConfig.cols);
       
       const response = await api.post(`/halls/${hallId}/floor-plan`, formData, {
         headers: { 'Content-Type': 'multipart/form-data' }
