@@ -8152,6 +8152,83 @@ async def get_all_managers(
     }
 
 
+@api_router.get("/admin/managers/export/csv")
+async def export_managers_csv(
+    search: Optional[str] = None,
+    status: Optional[str] = None,
+    admin: dict = Depends(get_super_admin)
+):
+    """Export all library managers as CSV"""
+    import csv
+    import io
+    from fastapi.responses import StreamingResponse
+    
+    query = {}
+    
+    if search:
+        query["$or"] = [
+            {"name": {"$regex": search, "$options": "i"}},
+            {"email": {"$regex": search, "$options": "i"}}
+        ]
+    
+    if status:
+        if status == "active":
+            query["status"] = {"$ne": "suspended"}
+        elif status == "suspended":
+            query["status"] = "suspended"
+    
+    # Get all users matching query
+    users = await db.users.find(query, {"_id": 0, "password_hash": 0}).to_list(10000)
+    
+    # Create CSV
+    output = io.StringIO()
+    writer = csv.writer(output)
+    
+    # Header row
+    writer.writerow([
+        "Name",
+        "Email",
+        "Password",
+        "Status",
+        "Library Name",
+        "City",
+        "State",
+        "Phone",
+        "Monthly Fee",
+        "Total Seats",
+        "Registered Date"
+    ])
+    
+    # Data rows
+    for user in users:
+        user_id = user.get("id")
+        profile = await db.library_profiles.find_one({"userId": user_id}, {"_id": 0})
+        
+        writer.writerow([
+            user.get("name", ""),
+            user.get("email", ""),
+            user.get("plain_password", "N/A"),
+            user.get("status", "active"),
+            profile.get("libraryName", "") if profile else "",
+            profile.get("city", "") if profile else "",
+            profile.get("state", "") if profile else "",
+            profile.get("ownerPhone", "") if profile else "",
+            profile.get("monthlyFee", 0) if profile else 0,
+            profile.get("totalSeats", 0) if profile else 0,
+            user.get("created_at", "")[:10] if user.get("created_at") else ""
+        ])
+    
+    output.seek(0)
+    
+    return StreamingResponse(
+        iter([output.getvalue()]),
+        media_type="text/csv",
+        headers={
+            "Content-Disposition": f"attachment; filename=library_managers_{datetime.now().strftime('%Y%m%d_%H%M%S')}.csv"
+        }
+    )
+
+
 @api_router.get("/admin/managers/{manager_id}")
 async def get_manager_details(manager_id: str, admin: dict = Depends(get_super_admin)):
     """Get detailed information about a specific library manager"""
