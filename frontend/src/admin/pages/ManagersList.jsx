@@ -373,6 +373,20 @@ const ManagersList = () => {
     }
   };
 
+  const handleDeleteManager = async (managerId) => {
+    setIsDeleting(true);
+    try {
+      await adminManagersAPI.delete(managerId);
+      setDeleteTarget(null);
+      fetchManagers();
+    } catch (error) {
+      console.error('Failed to delete manager:', error);
+      alert('Failed to delete manager');
+    } finally {
+      setIsDeleting(false);
+    }
+  };
+
   const totalPages = Math.ceil(pagination.total / pagination.limit);
   const currentPage = Math.floor(pagination.skip / pagination.limit) + 1;
   const [exporting, setExporting] = useState(false);
