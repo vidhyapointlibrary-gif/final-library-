@@ -554,6 +554,14 @@ const ManagersList = () => {
                             >
                               {isActive ? <ToggleLeft className="w-4 h-4" /> : <ToggleRight className="w-4 h-4" />}
                             </button>
+                            <button
+                              onClick={() => setDeleteTarget(manager)}
+                              className="p-2 rounded-lg transition-colors hover:bg-rose-500/20 text-slate-400 hover:text-rose-400"
+                              title="Delete Manager"
+                              data-testid={`delete-manager-${manager.id}`}
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
                           </div>
                         </td>
                       </tr>
