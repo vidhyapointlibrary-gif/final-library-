@@ -76,10 +76,27 @@ Create an admin panel for the library manager website where:
 - Frontend label changed from "Monthly Fee" to "Monthly Collection"
 - Shows `totalCollections` from manager's payments instead of static monthlyFee
 
+### Delete Confirmation & Onboarding Metrics (Feb 13, 2026)
+- Added delete confirmation modal with manager preview
+- Cascade delete removes all manager data (students, seats, payments, staff)
+- Dashboard shows registration trend chart (last 7 days)
+- Onboarding metrics: conversion rate, profile completion rate
+- Created `/app/backend/routes/admin.py` for modular admin routes
+
 ## Tech Stack
 - Backend: FastAPI + MongoDB
 - Frontend: React + Tailwind CSS
 - Authentication: JWT tokens (separate from regular users)
+
+## Code Architecture
+```
+/app/backend/
+├── server.py          # Main app (8400+ lines - needs further refactoring)
+├── routes/
+│   ├── deps.py        # Shared dependencies (db, auth helpers)
+│   └── admin.py       # NEW: Admin panel routes (modular)
+└── models.py          # Pydantic models
+```
 
 ## Prioritized Backlog
 
@@ -91,9 +108,10 @@ Create an admin panel for the library manager website where:
 - [x] CSV export for managers list
 - [x] Fix manager profile stats (per-manager filtering)
 - [x] Label change: "Monthly Fee" → "Monthly Collection"
+- [x] Delete confirmation dialog
+- [x] Onboarding metrics dashboard
 
 ### P1 (High Priority) - Future
-- [ ] Manager deletion confirmation dialog
 - [ ] Bulk actions on managers
 - [ ] Email notifications when service is suspended
 
