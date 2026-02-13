@@ -337,6 +337,50 @@ const ManagerProfileModal = ({ manager, onClose, onStatusChange }) => {
             </div>
           )}
 
+          {/* Activity Logs Section */}
+          <div className="mt-6 bg-slate-900/30 rounded-xl p-5">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-lg font-semibold text-white flex items-center gap-2">
+                <Activity className="w-5 h-5 text-amber-400" />
+                Login Activity
+              </h3>
+              <select
+                value={activityDays}
+                onChange={(e) => setActivityDays(e.target.value)}
+                className="px-2 py-1 bg-slate-700/50 border border-slate-600/50 rounded text-xs text-white focus:outline-none"
+                data-testid="manager-activity-filter"
+              >
+                <option value="7">Last 7 Days</option>
+                <option value="30">Last 30 Days</option>
+                <option value="90">Last 90 Days</option>
+              </select>
+            </div>
+            
+            {loadingActivity ? (
+              <div className="flex justify-center py-4">
+                <div className="w-5 h-5 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin" />
+              </div>
+            ) : activityLogs.length === 0 ? (
+              <p className="text-slate-500 text-sm text-center py-4">No login activity recorded yet</p>
+            ) : (
+              <div className="space-y-2">
+                {activityLogs.map((log, index) => (
+                  <div key={log.id || index} className="flex items-center gap-3 py-2 px-3 bg-slate-800/50 rounded-lg">
+                    <div className={`p-1.5 rounded ${getActivityColor(log.type)}`}>
+                      {getActivityIcon(log.type)}
+                    </div>
+                    <div className="flex-1">
+                      <p className="text-white text-sm capitalize">{log.type?.replace('_', ' ')}</p>
+                      <p className="text-slate-500 text-xs">
+                        {log.timestamp ? new Date(log.timestamp).toLocaleString() : 'Unknown'}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
           {/* Registration Info */}
           <div className="mt-4 flex items-center gap-2 text-slate-500 text-sm">
             <Calendar className="w-4 h-4" />
