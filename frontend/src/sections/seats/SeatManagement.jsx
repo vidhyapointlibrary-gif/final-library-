@@ -1924,14 +1924,6 @@ const HallLayoutImageModal = memo(function HallLayoutImageModal({
                   data-testid="hall-layout-image"
                 />
               </div>
-              
-              {/* Grid Info if available */}
-              {(selectedHallData.gridRows || selectedHallData.gridCols) && (
-                <div className="flex items-center gap-2 text-sm text-gray-500">
-                  <Grid3X3 className="w-4 h-4" />
-                  <span>Grid Configuration: {selectedHallData.gridRows || '-'} rows × {selectedHallData.gridCols || '-'} columns</span>
-                </div>
-              )}
             </div>
           ) : (
             <div className="flex flex-col items-center justify-center py-16 text-gray-500">
