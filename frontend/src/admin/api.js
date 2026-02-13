@@ -67,6 +67,10 @@ export const adminDashboardAPI = {
     const response = await adminApi.get('/admin/dashboard');
     return response.data;
   },
+  getOnboardingMetrics: async () => {
+    const response = await adminApi.get('/admin/onboarding-metrics');
+    return response.data;
+  },
 };
 
 export const adminManagersAPI = {
