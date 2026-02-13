@@ -433,7 +433,32 @@ async def login(data: UserLogin):
     user = await db.users.find_one({"email": data.email}, {"_id": 0})
     
     if not user or not verify_password(data.password, user.get('password_hash', '')):
+        # Log failed login attempt
+        await db.activity_logs.insert_one({
+            "id": str(uuid.uuid4()),
+            "userId": None,
+            "userEmail": data.email,
+            "userName": None,
+            "type": "login_failed",
+            "action": "Login attempt failed",
+            "details": {"reason": "Invalid credentials"},
+            "ipAddress": None,
+            "timestamp": datetime.now(timezone.utc).isoformat()
+        })
         raise HTTPException(status_code=401, detail="Invalid email or password")
+    
+    # Log successful login
+    await db.activity_logs.insert_one({
+        "id": str(uuid.uuid4()),
+        "userId": user['id'],
+        "userEmail": user['email'],
+        "userName": user.get('name', 'Unknown'),
+        "type": "login",
+        "action": "Logged in successfully",
+        "details": {"rememberMe": data.rememberMe},
+        "ipAddress": None,
+        "timestamp": datetime.now(timezone.utc).isoformat()
+    })
     
     # Create access token
     access_token = create_token(user['id'], user['email'])
