@@ -8001,6 +8001,294 @@ async def bulk_process_seat_changes(
     }
 
 
+# ==================== SUPER ADMIN PANEL ENDPOINTS ====================
+
+# Super Admin Credentials (hardcoded as per requirement)
+SUPER_ADMIN_EMAIL = "libraryseats@gmail.com"
+SUPER_ADMIN_PASSWORD = "sagarkumar3456#@"
+SUPER_ADMIN_JWT_SECRET = "super-admin-secret-key-2024"
+
+def create_super_admin_token(email: str) -> str:
+    """Create a token for super admin"""
+    expire = datetime.now(timezone.utc) + timedelta(hours=24)
+    payload = {
+        "email": email,
+        "type": "super_admin",
+        "exp": expire.timestamp()
+    }
+    return jwt.encode(payload, SUPER_ADMIN_JWT_SECRET, algorithm=JWT_ALGORITHM)
+
+
+async def get_super_admin(credentials: HTTPAuthorizationCredentials = Depends(security)):
+    """Verify super admin token"""
+    if not credentials:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    
+    try:
+        payload = jwt.decode(credentials.credentials, SUPER_ADMIN_JWT_SECRET, algorithms=[JWT_ALGORITHM])
+        if payload.get("type") != "super_admin":
+            raise HTTPException(status_code=403, detail="Access denied. Super admin only.")
+        return payload
+    except jwt.ExpiredSignatureError:
+        raise HTTPException(status_code=401, detail="Token expired")
+    except jwt.InvalidTokenError:
+        raise HTTPException(status_code=401, detail="Invalid token")
+
+
+@api_router.post("/admin/login")
+async def super_admin_login(data: UserLogin):
+    """Super admin login - no signup allowed"""
+    if data.email != SUPER_ADMIN_EMAIL or data.password != SUPER_ADMIN_PASSWORD:
+        raise HTTPException(status_code=401, detail="Invalid admin credentials")
+    
+    token = create_super_admin_token(data.email)
+    return {
+        "token": token,
+        "user": {
+            "email": SUPER_ADMIN_EMAIL,
+            "name": "Super Admin",
+            "role": "super_admin"
+        }
+    }
+
+
+@api_router.get("/admin/me")
+async def get_super_admin_me(admin: dict = Depends(get_super_admin)):
+    """Get current super admin info"""
+    return {
+        "email": admin.get("email"),
+        "name": "Super Admin",
+        "role": "super_admin"
+    }
+
+
+@api_router.get("/admin/dashboard")
+async def get_admin_dashboard(admin: dict = Depends(get_super_admin)):
+    """Get admin dashboard statistics"""
+    # Count all library managers (users)
+    total_managers = await db.users.count_documents({})
+    active_managers = await db.users.count_documents({"status": {"$ne": "suspended"}})
+    suspended_managers = await db.users.count_documents({"status": "suspended"})
+    
+    # Count total students across all libraries
+    total_students = await db.students.count_documents({})
+    active_students = await db.students.count_documents({"status": "Active"})
+    
+    # Count total seats
+    total_seats = await db.seats.count_documents({})
+    occupied_seats = await db.seats.count_documents({"status": "occupied"})
+    
+    # Get recent registrations (last 7 days)
+    week_ago = (datetime.now(timezone.utc) - timedelta(days=7)).isoformat()
+    new_managers_this_week = await db.users.count_documents({
+        "created_at": {"$gte": week_ago}
+    })
+    
+    # Get library profiles for revenue calculation
+    profiles = await db.library_profiles.find({}, {"_id": 0}).to_list(1000)
+    total_monthly_revenue = sum(p.get("monthlyFee", 0) or 0 for p in profiles)
+    
+    return {
+        "totalManagers": total_managers,
+        "activeManagers": active_managers,
+        "suspendedManagers": suspended_managers,
+        "newManagersThisWeek": new_managers_this_week,
+        "totalStudents": total_students,
+        "activeStudents": active_students,
+        "totalSeats": total_seats,
+        "occupiedSeats": occupied_seats,
+        "totalMonthlyRevenue": total_monthly_revenue
+    }
+
+
+@api_router.get("/admin/managers")
+async def get_all_managers(
+    search: Optional[str] = None,
+    status: Optional[str] = None,
+    skip: int = Query(0, ge=0),
+    limit: int = Query(50, ge=1, le=200),
+    admin: dict = Depends(get_super_admin)
+):
+    """Get all library managers with their details"""
+    query = {}
+    
+    if search:
+        query["$or"] = [
+            {"name": {"$regex": search, "$options": "i"}},
+            {"email": {"$regex": search, "$options": "i"}}
+        ]
+    
+    if status:
+        if status == "active":
+            query["status"] = {"$ne": "suspended"}
+        elif status == "suspended":
+            query["status"] = "suspended"
+    
+    # Get users
+    users = await db.users.find(query, {"_id": 0, "password_hash": 0}).skip(skip).limit(limit).to_list(limit)
+    
+    # Enrich with library profile data
+    enriched_users = []
+    for user in users:
+        user_id = user.get("id")
+        
+        # Get library profile
+        profile = await db.library_profiles.find_one({"userId": user_id}, {"_id": 0})
+        
+        # Get counts
+        student_count = await db.students.count_documents({})
+        seat_count = await db.seats.count_documents({})
+        
+        enriched_users.append({
+            **user,
+            "status": user.get("status", "active"),
+            "libraryProfile": profile,
+            "studentCount": student_count,
+            "seatCount": seat_count
+        })
+    
+    # Get total count
+    total = await db.users.count_documents(query)
+    
+    return {
+        "managers": enriched_users,
+        "total": total,
+        "skip": skip,
+        "limit": limit
+    }
+
+
+@api_router.get("/admin/managers/{manager_id}")
+async def get_manager_details(manager_id: str, admin: dict = Depends(get_super_admin)):
+    """Get detailed information about a specific library manager"""
+    user = await db.users.find_one({"id": manager_id}, {"_id": 0, "password_hash": 0})
+    if not user:
+        raise HTTPException(status_code=404, detail="Manager not found")
+    
+    # Get library profile
+    profile = await db.library_profiles.find_one({"userId": manager_id}, {"_id": 0})
+    
+    # Get student count
+    student_count = await db.students.count_documents({})
+    active_students = await db.students.count_documents({"status": "Active"})
+    
+    # Get seat count
+    seat_count = await db.seats.count_documents({})
+    occupied_seats = await db.seats.count_documents({"status": "occupied"})
+    
+    # Get staff count
+    staff_count = await db.staff.count_documents({})
+    
+    # Get payment stats
+    payments = await db.payments.find({}, {"_id": 0, "amountPaid": 1}).to_list(10000)
+    total_collections = sum(p.get("amountPaid", 0) for p in payments)
+    
+    return {
+        "user": {
+            **user,
+            "status": user.get("status", "active")
+        },
+        "libraryProfile": profile,
+        "stats": {
+            "totalStudents": student_count,
+            "activeStudents": active_students,
+            "totalSeats": seat_count,
+            "occupiedSeats": occupied_seats,
+            "staffCount": staff_count,
+            "totalCollections": total_collections
+        }
+    }
+
+
+@api_router.patch("/admin/managers/{manager_id}/status")
+async def update_manager_status(
+    manager_id: str,
+    status: str = Query(..., description="Status: active or suspended"),
+    admin: dict = Depends(get_super_admin)
+):
+    """Enable or disable a library manager's service"""
+    if status not in ["active", "suspended"]:
+        raise HTTPException(status_code=400, detail="Invalid status. Use 'active' or 'suspended'")
+    
+    # Update user status
+    result = await db.users.find_one_and_update(
+        {"id": manager_id},
+        {"$set": {"status": status, "status_updated_at": datetime.now(timezone.utc).isoformat()}},
+        return_document=True
+    )
+    
+    if not result:
+        raise HTTPException(status_code=404, detail="Manager not found")
+    
+    # Also update library profile status if exists
+    await db.library_profiles.update_one(
+        {"userId": manager_id},
+        {"$set": {"status": status}}
+    )
+    
+    action = "suspended" if status == "suspended" else "activated"
+    return {
+        "success": True,
+        "message": f"Library manager {action} successfully",
+        "status": status
+    }
+
+
+@api_router.delete("/admin/managers/{manager_id}")
+async def delete_manager(manager_id: str, admin: dict = Depends(get_super_admin)):
+    """Permanently delete a library manager and all their data"""
+    # Check if user exists
+    user = await db.users.find_one({"id": manager_id})
+    if not user:
+        raise HTTPException(status_code=404, detail="Manager not found")
+    
+    # Delete user
+    await db.users.delete_one({"id": manager_id})
+    
+    # Delete library profile
+    await db.library_profiles.delete_one({"userId": manager_id})
+    
+    return {
+        "success": True,
+        "message": "Library manager deleted successfully"
+    }
+
+
+@api_router.get("/admin/activity-logs")
+async def get_admin_activity_logs(
+    limit: int = Query(50, ge=1, le=200),
+    admin: dict = Depends(get_super_admin)
+):
+    """Get recent activity across all libraries"""
+    # Get recent user logins (simulated from users collection)
+    users = await db.users.find({}, {"_id": 0, "password_hash": 0}).sort("created_at", -1).limit(limit).to_list(limit)
+    
+    activities = []
+    for user in users:
+        activities.append({
+            "id": user.get("id"),
+            "type": "registration",
+            "message": f"{user.get('name', 'Unknown')} registered",
+            "email": user.get("email"),
+            "timestamp": user.get("created_at")
+        })
+    
+    # Get recent students
+    recent_students = await db.students.find({}, {"_id": 0}).sort("created_at", -1).limit(20).to_list(20)
+    for student in recent_students:
+        activities.append({
+            "id": student.get("id"),
+            "type": "student_added",
+            "message": f"New student: {student.get('name', 'Unknown')}",
+            "timestamp": student.get("created_at")
+        })
+    
+    # Sort by timestamp
+    activities.sort(key=lambda x: x.get("timestamp", ""), reverse=True)
+    
+    return activities[:limit]
+
+
 @app.on_event("startup")
 async def seed_default_user():
     """Create default admin user (no mock notifications)"""
