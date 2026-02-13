@@ -241,9 +241,11 @@ const AdminDashboard = () => {
           <div className="flex items-center gap-2">
             <select
               className="px-3 py-1.5 bg-slate-700/50 border border-slate-600/50 rounded-lg text-sm text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+              value={activityFilter.type}
               onChange={(e) => {
-                // This would trigger a refetch with filter
-                console.log('Filter by type:', e.target.value);
+                const newFilter = { ...activityFilter, type: e.target.value };
+                setActivityFilter(newFilter);
+                fetchActivities(newFilter);
               }}
               data-testid="activity-type-filter"
             >
@@ -255,8 +257,11 @@ const AdminDashboard = () => {
             </select>
             <select
               className="px-3 py-1.5 bg-slate-700/50 border border-slate-600/50 rounded-lg text-sm text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+              value={activityFilter.days}
               onChange={(e) => {
-                console.log('Filter by days:', e.target.value);
+                const newFilter = { ...activityFilter, days: e.target.value };
+                setActivityFilter(newFilter);
+                fetchActivities(newFilter);
               }}
               data-testid="activity-days-filter"
             >
