@@ -476,6 +476,23 @@ async def login(data: UserLogin):
     )
 
 
+@api_router.post("/auth/logout")
+async def logout(current_user: dict = Depends(get_current_user)):
+    """Log user logout event"""
+    await db.activity_logs.insert_one({
+        "id": str(uuid.uuid4()),
+        "userId": current_user['id'],
+        "userEmail": current_user.get('email'),
+        "userName": current_user.get('name', 'Unknown'),
+        "type": "logout",
+        "action": "Logged out",
+        "details": {},
+        "ipAddress": None,
+        "timestamp": datetime.now(timezone.utc).isoformat()
+    })
+    return {"success": True, "message": "Logged out successfully"}
+
+
 @api_router.post("/auth/forgot-password")
 async def forgot_password(data: ForgotPasswordRequest):
     # In production, send email with reset link
