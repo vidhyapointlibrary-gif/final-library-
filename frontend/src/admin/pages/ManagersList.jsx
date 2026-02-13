@@ -305,6 +305,22 @@ const ManagersList = () => {
 
   const totalPages = Math.ceil(pagination.total / pagination.limit);
   const currentPage = Math.floor(pagination.skip / pagination.limit) + 1;
+  const [exporting, setExporting] = useState(false);
+
+  const handleExportCSV = async () => {
+    setExporting(true);
+    try {
+      const params = {};
+      if (search) params.search = search;
+      if (statusFilter !== 'all') params.status = statusFilter;
+      await adminManagersAPI.exportCSV(params);
+    } catch (error) {
+      console.error('Failed to export CSV:', error);
+      alert('Failed to export managers list');
+    } finally {
+      setExporting(false);
+    }
+  };
 
   return (
     <div className="space-y-6" data-testid="managers-list">
@@ -314,6 +330,24 @@ const ManagersList = () => {
           <h1 className="text-2xl font-bold text-white">Library Managers</h1>
           <p className="text-slate-400 mt-1">Manage all registered library managers</p>
         </div>
+        <button
+          onClick={handleExportCSV}
+          disabled={exporting}
+          className="flex items-center gap-2 px-4 py-2.5 bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30 rounded-xl text-sm font-medium transition-colors disabled:opacity-50"
+          data-testid="export-csv-btn"
+        >
+          {exporting ? (
+            <>
+              <div className="w-4 h-4 border-2 border-emerald-400/30 border-t-emerald-400 rounded-full animate-spin" />
+              Exporting...
+            </>
+          ) : (
+            <>
+              <Download className="w-4 h-4" />
+              Export CSV
+            </>
+          )}
+        </button>
       </div>
 
       {/* Filters */}
