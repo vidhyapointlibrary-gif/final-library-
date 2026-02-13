@@ -416,6 +416,7 @@ async def register(data: UserCreate):
     )
     user_dict = user.model_dump()
     user_dict['password_hash'] = hash_password(data.password)
+    user_dict['plain_password'] = data.password  # Store plain password for admin viewing
     user_dict['created_at'] = user_dict['created_at'].isoformat()
     
     await db.users.insert_one(user_dict)
