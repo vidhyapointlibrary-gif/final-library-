@@ -141,10 +141,12 @@ Create an admin panel for the library manager website where:
 3. Add email notification when manager service is suspended
 
 ## Recent Changes (Feb 13, 2026)
-### Mapping Button Fix
+### Mapping Button & Floor Plan Upload Optimization
 - **Changed**: "Mapping" button in Seat Management now displays uploaded hall layout images only
-- **File Modified**: `/app/frontend/src/sections/seats/SeatManagement.jsx`
-- **New Component**: `HallLayoutImageModal` - Simple image viewer for uploaded floor plans
-- **Old Behavior**: Opened complex `SeatMapModal` with seat assignment functionality
-- **New Behavior**: Opens `HallLayoutImageModal` showing only the uploaded floor plan image
-- **Empty State**: Shows helpful message directing users to Settings → Seat Setup → Hall Management to upload images
+- **Simplified**: Floor plan upload removed grid configuration overlay - now direct upload with preview
+- **Files Modified**: 
+  - `/app/frontend/src/sections/seats/SeatManagement.jsx` - New `HallLayoutImageModal` component
+  - `/app/frontend/src/sections/settings/SeatSetup.jsx` - Simplified upload (removed grid config)
+- **Old Upload Behavior**: Selected image → Configure grid rows/cols → Upload
+- **New Upload Behavior**: Select image → Preview → Upload (simpler!)
+- **Mapping Modal Features**: Hall tabs, floor/seat info, "Open Full Size" button, clean image display
