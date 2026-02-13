@@ -22,6 +22,7 @@ Create an admin panel for the library manager website where:
 - [x] **View manager passwords in profile modal**
 - [x] **Delete manager with confirmation dialog**
 - [x] **Onboarding metrics dashboard**
+- [x] **Manager activity tracking (login/logout)**
 
 ## What's Been Implemented (Feb 13, 2026)
 
@@ -29,19 +30,22 @@ Create an admin panel for the library manager website where:
 - `/api/admin/login` - Super admin login endpoint
 - `/api/admin/me` - Get current admin info
 - `/api/admin/dashboard` - Dashboard statistics
-- `/api/admin/onboarding-metrics` - **NEW** Registration trends and conversion metrics
+- `/api/admin/onboarding-metrics` - Registration trends and conversion metrics
 - `/api/admin/managers` - List all managers with filtering (includes plain_password)
 - `/api/admin/managers/{id}` - Get manager details with **per-manager stats** (includes plain_password)
 - `/api/admin/managers/{id}/status` - Suspend/activate manager
-- `/api/admin/managers/{id}` (DELETE) - **NEW** Delete manager with cascade
+- `/api/admin/managers/{id}` (DELETE) - Delete manager with cascade
+- `/api/admin/managers/{id}/activity` - **NEW** Get manager's login activity
 - `/api/admin/managers/export/csv` - Export managers list to CSV
-- `/api/admin/activity-logs` - Recent activity logs
+- `/api/admin/activity-logs` - **ENHANCED** Activity logs with filters (type, days, manager)
+- `/api/auth/login` - **ENHANCED** Now logs login events
+- `/api/auth/logout` - **NEW** Logs logout events
 
 ### Frontend (React)
 - `/admin` route for admin panel
 - `AdminLogin.jsx` - Dark themed login page
-- `AdminDashboard.jsx` - Stats cards, **registration trend chart**, **onboarding metrics**, activity feed
-- `ManagersList.jsx` - Table with search, filters, actions, **password visibility**, **CSV export**, **delete with confirmation**
+- `AdminDashboard.jsx` - Stats cards, registration trend chart, onboarding metrics, **activity logs with filters**
+- `ManagersList.jsx` - Table with search, filters, actions, password visibility, CSV export, delete with confirmation, **login activity in profile modal**
 - `AdminSidebar.jsx` - Navigation sidebar
 - `api.js` - Admin API service
 
@@ -51,12 +55,13 @@ Create an admin panel for the library manager website where:
    - Total/Active/Suspended managers count
    - **Registration Trend (Last 7 Days)** - Bar chart
    - **Onboarding Metrics** - Conversion rates and profile completion
-   - Recent activity feed
+   - **Activity Logs with filters** (All Types/Logins/Logouts/Failed/Registrations, All Time/7/30/90 days)
 3. **Managers List**:
    - Search by name/email
    - Filter by status (All/Active/Suspended)
    - View profile modal with **per-manager stats** (Students, Seats, Staff, Collections)
    - **Login Credentials section showing email & password**
+   - **Login Activity section** with date filter
    - Toggle suspend/activate services
    - **Export CSV button**
    - Pagination
