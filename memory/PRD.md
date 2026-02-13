@@ -126,6 +126,7 @@ Create an admin panel for the library manager website where:
 - [x] Onboarding metrics dashboard
 - [x] Manager activity tracking (login/logout events)
 - [x] Begin server.py refactoring (admin.py, auth.py, deps.py)
+- [x] **Mapping button changed to show only uploaded hall layout image** (Feb 13, 2026)
 
 ### P1 (High Priority) - Future
 - [ ] Bulk actions on managers
