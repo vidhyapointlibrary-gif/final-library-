@@ -218,46 +218,105 @@ const AdminDashboard = () => {
         </div>
       </div>
 
-      {/* Recent Activity */}
+      {/* Recent Activity with Filters */}
       <div className="bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 rounded-2xl p-6">
-        <h2 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
-          <Activity className="w-5 h-5 text-indigo-400" />
-          Recent Activity
-        </h2>
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-lg font-semibold text-white flex items-center gap-2">
+            <Activity className="w-5 h-5 text-indigo-400" />
+            Activity Logs
+          </h2>
+          <div className="flex items-center gap-2">
+            <select
+              className="px-3 py-1.5 bg-slate-700/50 border border-slate-600/50 rounded-lg text-sm text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+              onChange={(e) => {
+                // This would trigger a refetch with filter
+                console.log('Filter by type:', e.target.value);
+              }}
+              data-testid="activity-type-filter"
+            >
+              <option value="">All Types</option>
+              <option value="login">Logins</option>
+              <option value="logout">Logouts</option>
+              <option value="login_failed">Failed Logins</option>
+              <option value="registration">Registrations</option>
+            </select>
+            <select
+              className="px-3 py-1.5 bg-slate-700/50 border border-slate-600/50 rounded-lg text-sm text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+              onChange={(e) => {
+                console.log('Filter by days:', e.target.value);
+              }}
+              data-testid="activity-days-filter"
+            >
+              <option value="">All Time</option>
+              <option value="7">Last 7 Days</option>
+              <option value="30">Last 30 Days</option>
+              <option value="90">Last 90 Days</option>
+            </select>
+          </div>
+        </div>
         
         {activities.length === 0 ? (
-          <p className="text-slate-400 text-center py-8">No recent activity</p>
+          <p className="text-slate-400 text-center py-8">No activity logs yet. Manager login/logout events will appear here.</p>
         ) : (
           <div className="space-y-3">
-            {activities.slice(0, 8).map((activity, index) => (
-              <div
-                key={activity.id || index}
-                className="flex items-center gap-4 p-3 bg-slate-900/30 rounded-xl hover:bg-slate-900/50 transition-colors"
-              >
-                <div className={`p-2 rounded-lg ${
-                  activity.type === 'registration' 
-                    ? 'bg-emerald-500/20 text-emerald-400'
-                    : 'bg-indigo-500/20 text-indigo-400'
-                }`}>
-                  {activity.type === 'registration' ? (
-                    <UserPlus className="w-4 h-4" />
-                  ) : (
-                    <GraduationCap className="w-4 h-4" />
-                  )}
+            {activities.slice(0, 10).map((activity, index) => {
+              const getActivityIcon = () => {
+                switch (activity.type) {
+                  case 'login':
+                    return <LogIn className="w-4 h-4" />;
+                  case 'logout':
+                    return <LogOut className="w-4 h-4" />;
+                  case 'login_failed':
+                    return <AlertCircle className="w-4 h-4" />;
+                  case 'registration':
+                    return <UserPlus className="w-4 h-4" />;
+                  default:
+                    return <Activity className="w-4 h-4" />;
+                }
+              };
+              
+              const getActivityColor = () => {
+                switch (activity.type) {
+                  case 'login':
+                    return 'bg-emerald-500/20 text-emerald-400';
+                  case 'logout':
+                    return 'bg-slate-500/20 text-slate-400';
+                  case 'login_failed':
+                    return 'bg-rose-500/20 text-rose-400';
+                  case 'registration':
+                    return 'bg-indigo-500/20 text-indigo-400';
+                  default:
+                    return 'bg-slate-500/20 text-slate-400';
+                }
+              };
+              
+              return (
+                <div
+                  key={activity.id || index}
+                  className="flex items-center gap-4 p-3 bg-slate-900/30 rounded-xl hover:bg-slate-900/50 transition-colors"
+                >
+                  <div className={`p-2 rounded-lg ${getActivityColor()}`}>
+                    {getActivityIcon()}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-white text-sm font-medium truncate">
+                      {activity.action || activity.message || `${activity.userName} - ${activity.type}`}
+                    </p>
+                    <p className="text-slate-500 text-xs">
+                      {activity.userEmail || activity.email || 'System'}
+                    </p>
+                  </div>
+                  <div className="text-right">
+                    <span className={`inline-block px-2 py-0.5 rounded text-xs font-medium ${getActivityColor()}`}>
+                      {activity.type}
+                    </span>
+                    <p className="text-slate-500 text-xs mt-1">
+                      {activity.timestamp ? new Date(activity.timestamp).toLocaleString() : 'Recently'}
+                    </p>
+                  </div>
                 </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-white text-sm font-medium truncate">
-                    {activity.message}
-                  </p>
-                  <p className="text-slate-500 text-xs">
-                    {activity.email || 'System'}
-                  </p>
-                </div>
-                <span className="text-slate-500 text-xs whitespace-nowrap">
-                  {activity.timestamp ? new Date(activity.timestamp).toLocaleDateString() : 'Recently'}
-                </span>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>
