@@ -611,6 +611,16 @@ const ManagersList = () => {
         />
       )}
 
+      {/* Delete Confirmation Modal */}
+      {deleteTarget && (
+        <DeleteConfirmModal
+          manager={deleteTarget}
+          onClose={() => setDeleteTarget(null)}
+          onConfirm={handleDeleteManager}
+          isDeleting={isDeleting}
+        />
+      )}
+
       {/* Loading overlay for profile */}
       {loadingProfile && (
         <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50">
