@@ -70,8 +70,6 @@ export default function SeatSetup() {
   // Floor plan upload state
   const [uploadingFloorPlan, setUploadingFloorPlan] = useState(null); // hall id being uploaded
   const [floorPlanPreview, setFloorPlanPreview] = useState(null);
-  const [gridConfig, setGridConfig] = useState({ rows: 5, cols: 6 });
-  const fileInputRef = useRef(null);
 
   useEffect(() => {
     fetchHalls();
