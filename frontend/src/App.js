@@ -492,6 +492,7 @@ function App() {
               setSelectedStaff(staffMember);
               setIsStaffProfileModalOpen(true);
             }}
+            onViewNetIncome={() => setActivePage('net-income')}
           />
         );
       case 'seats':
@@ -507,7 +508,6 @@ function App() {
               setIsReceiptDetailsModalOpen(true);
             }}
             onViewFeeReminders={() => setActivePage('fee-reminders')}
-            onViewNetIncome={() => setActivePage('net-income')}
             onEditReceipt={(receipt) => {
               setSelectedReceipt(receipt);
               setIsEditReceiptModalOpen(true);
@@ -516,7 +516,7 @@ function App() {
           />
         );
       case 'net-income':
-        return <MonthlyNetIncome onBack={() => setActivePage('finance')} />;
+        return <MonthlyNetIncome onBack={() => setActivePage('staff')} />;
       case 'fee-reminders':
         return <FeeReminders onBack={() => setActivePage('finance')} />;
       case 'reminders':
