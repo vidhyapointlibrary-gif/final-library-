@@ -8095,6 +8095,71 @@ async def get_admin_dashboard(admin: dict = Depends(get_super_admin)):
     }
 
 
+@api_router.get("/admin/onboarding-metrics")
+async def get_onboarding_metrics(admin: dict = Depends(get_super_admin)):
+    """Get manager onboarding metrics for dashboard charts"""
+    now = datetime.now(timezone.utc)
+    
+    # Registration trends - last 30 days grouped by day
+    thirty_days_ago = (now - timedelta(days=30)).isoformat()
+    all_users = await db.users.find(
+        {"created_at": {"$gte": thirty_days_ago}},
+        {"_id": 0, "id": 1, "created_at": 1}
+    ).to_list(1000)
+    
+    # Group registrations by day
+    daily_registrations = {}
+    for i in range(30):
+        day = (now - timedelta(days=i)).strftime("%Y-%m-%d")
+        daily_registrations[day] = 0
+    
+    for user in all_users:
+        if user.get("created_at"):
+            try:
+                day = user["created_at"][:10]  # Get YYYY-MM-DD
+                if day in daily_registrations:
+                    daily_registrations[day] += 1
+            except:
+                pass
+    
+    # Convert to sorted list for chart
+    registration_trend = [
+        {"date": date, "count": count}
+        for date, count in sorted(daily_registrations.items())
+    ]
+    
+    # Conversion metrics - managers with students vs total
+    total_managers = await db.users.count_documents({})
+    
+    # Get managers who have at least one student
+    managers_with_students = set()
+    students = await db.students.find({}, {"_id": 0, "userId": 1}).to_list(10000)
+    for student in students:
+        if student.get("userId"):
+            managers_with_students.add(student["userId"])
+    
+    active_with_students = len(managers_with_students)
+    conversion_rate = round((active_with_students / total_managers * 100) if total_managers > 0 else 0, 1)
+    
+    # Managers with library profiles set up
+    profiles_count = await db.library_profiles.count_documents({})
+    profile_completion_rate = round((profiles_count / total_managers * 100) if total_managers > 0 else 0, 1)
+    
+    # Average time to first student (simplified - based on available data)
+    # This would need more sophisticated tracking in production
+    
+    return {
+        "registrationTrend": registration_trend,
+        "conversionMetrics": {
+            "totalManagers": total_managers,
+            "managersWithStudents": active_with_students,
+            "conversionRate": conversion_rate,
+            "profilesCompleted": profiles_count,
+            "profileCompletionRate": profile_completion_rate
+        }
+    }
+
+
 @api_router.get("/admin/managers")
 async def get_all_managers(
     search: Optional[str] = None,
