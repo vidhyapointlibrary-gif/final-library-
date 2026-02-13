@@ -571,59 +571,16 @@ export default function SeatSetup() {
                           </div>
                         </div>
                       ) : floorPlanPreview?.hallId === hall.id ? (
-                        // Preview mode
+                        // Simple preview mode
                         <div className="space-y-3">
                           <div className="relative">
                             <img
                               src={floorPlanPreview.url}
                               alt="Floor plan preview"
-                              className="w-full h-40 object-cover rounded-lg border-2 border-indigo-300"
+                              className="w-full h-48 object-contain rounded-lg border-2 border-indigo-300 bg-gray-50"
                             />
-                            {/* Grid overlay preview */}
-                            <div 
-                              className="absolute inset-0 pointer-events-none"
-                              style={{
-                                display: 'grid',
-                                gridTemplateRows: `repeat(${gridConfig.rows}, 1fr)`,
-                                gridTemplateColumns: `repeat(${gridConfig.cols}, 1fr)`,
-                                gap: '2px',
-                                padding: '4px'
-                              }}
-                            >
-                              {Array.from({ length: gridConfig.rows * gridConfig.cols }).map((_, i) => (
-                                <div 
-                                  key={i} 
-                                  className="border border-indigo-400/50 bg-indigo-500/10 rounded text-[8px] text-indigo-700 flex items-center justify-center font-bold"
-                                >
-                                  {i + 1}
-                                </div>
-                              ))}
-                            </div>
                           </div>
-                          <div className="flex items-center gap-3">
-                            <div className="flex items-center gap-2">
-                              <label className="text-xs text-gray-600">Rows:</label>
-                              <Input
-                                type="number"
-                                min="1"
-                                max="20"
-                                value={gridConfig.rows}
-                                onChange={(e) => setGridConfig(prev => ({ ...prev, rows: parseInt(e.target.value) || 1 }))}
-                                className="w-16 h-8 text-sm"
-                              />
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <label className="text-xs text-gray-600">Cols:</label>
-                              <Input
-                                type="number"
-                                min="1"
-                                max="20"
-                                value={gridConfig.cols}
-                                onChange={(e) => setGridConfig(prev => ({ ...prev, cols: parseInt(e.target.value) || 1 }))}
-                                className="w-16 h-8 text-sm"
-                              />
-                            </div>
-                            <div className="flex-1" />
+                          <div className="flex items-center justify-end gap-2">
                             <Button
                               size="sm"
                               variant="outline"
