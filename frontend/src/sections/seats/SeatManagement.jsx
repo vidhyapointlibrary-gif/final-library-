@@ -1797,6 +1797,158 @@ const SeatDetailsModal = memo(function SeatDetailsModal({
   );
 });
 
+// Hall Layout Image Modal - Simple image viewer for uploaded hall layouts
+const HallLayoutImageModal = memo(function HallLayoutImageModal({ 
+  isOpen, 
+  onClose, 
+  halls 
+}) {
+  const [selectedHall, setSelectedHall] = useState(null);
+  
+  // Set first hall with image as default when modal opens
+  useEffect(() => {
+    if (isOpen && halls.length > 0) {
+      const hallWithImage = halls.find(h => h.floorPlanImage);
+      setSelectedHall(hallWithImage?.id || halls[0]?.id);
+    }
+  }, [isOpen, halls]);
+  
+  const selectedHallData = useMemo(() => {
+    return halls.find(h => h.id === selectedHall);
+  }, [selectedHall, halls]);
+  
+  const hallsWithImages = useMemo(() => {
+    return halls.filter(h => h.floorPlanImage);
+  }, [halls]);
+
+  if (!isOpen) return null;
+
+  return ReactDOM.createPortal(
+    <div 
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4" 
+      data-testid="hall-layout-image-modal"
+      onClick={onClose}
+    >
+      <div 
+        className="bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden animate-fade-in"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Header */}
+        <div className="bg-gradient-to-r from-indigo-600 to-purple-600 p-5 text-white">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+                <Image className="w-6 h-6" />
+              </div>
+              <div>
+                <h2 className="text-xl font-bold">Hall Layout</h2>
+                <p className="text-white/80 text-sm">View uploaded floor plan images</p>
+              </div>
+            </div>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={onClose}
+              className="text-white hover:bg-white/20 rounded-xl"
+              data-testid="close-hall-layout-modal"
+            >
+              <X className="w-6 h-6" />
+            </Button>
+          </div>
+        </div>
+
+        {/* Hall Selection Tabs */}
+        {halls.length > 1 && (
+          <div className="flex items-center gap-2 p-4 border-b border-gray-100 flex-wrap bg-gray-50">
+            {halls.map((hall) => (
+              <button
+                key={hall.id}
+                onClick={() => setSelectedHall(hall.id)}
+                className={cn(
+                  "px-4 py-2 rounded-xl text-sm font-medium transition-all flex items-center gap-2",
+                  selectedHall === hall.id
+                    ? "bg-indigo-600 text-white shadow-lg"
+                    : hall.floorPlanImage 
+                      ? "bg-white text-gray-700 hover:bg-gray-100 border border-gray-200"
+                      : "bg-gray-100 text-gray-400 cursor-not-allowed"
+                )}
+                disabled={!hall.floorPlanImage}
+                data-testid={`hall-tab-${hall.id}`}
+              >
+                <Building2 className="w-4 h-4" />
+                {hall.name}
+                {!hall.floorPlanImage && (
+                  <span className="text-xs text-gray-400">(No image)</span>
+                )}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* Image Display Area */}
+        <div className="p-6">
+          {hallsWithImages.length === 0 ? (
+            <div className="flex flex-col items-center justify-center py-16 text-gray-500">
+              <Image className="w-20 h-20 mb-4 text-gray-300" />
+              <p className="text-lg font-medium">No Hall Layout Images</p>
+              <p className="text-sm text-gray-400 mt-1">
+                Upload floor plan images in Settings → Seat Setup → Hall Management
+              </p>
+            </div>
+          ) : selectedHallData?.floorPlanImage ? (
+            <div className="space-y-4">
+              {/* Hall Info */}
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-lg font-semibold text-gray-900">{selectedHallData.name}</h3>
+                  <p className="text-sm text-gray-500">{selectedHallData.floor} • {selectedHallData.totalSeats} seats</p>
+                </div>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => window.open(`${process.env.REACT_APP_BACKEND_URL}${selectedHallData.floorPlanImage}`, '_blank')}
+                  className="gap-2"
+                  data-testid="open-image-fullscreen"
+                >
+                  <Zap className="w-4 h-4" />
+                  Open Full Size
+                </Button>
+              </div>
+              
+              {/* Image Container */}
+              <div className="relative rounded-xl overflow-hidden border border-gray-200 bg-gray-50">
+                <img
+                  src={`${process.env.REACT_APP_BACKEND_URL}${selectedHallData.floorPlanImage}`}
+                  alt={`${selectedHallData.name} floor layout`}
+                  className="w-full h-auto max-h-[60vh] object-contain"
+                  data-testid="hall-layout-image"
+                />
+              </div>
+              
+              {/* Grid Info if available */}
+              {(selectedHallData.gridRows || selectedHallData.gridCols) && (
+                <div className="flex items-center gap-2 text-sm text-gray-500">
+                  <Grid3X3 className="w-4 h-4" />
+                  <span>Grid Configuration: {selectedHallData.gridRows || '-'} rows × {selectedHallData.gridCols || '-'} columns</span>
+                </div>
+              )}
+            </div>
+          ) : (
+            <div className="flex flex-col items-center justify-center py-16 text-gray-500">
+              <Image className="w-16 h-16 mb-4 text-gray-300" />
+              <p className="text-lg font-medium">No Image Uploaded</p>
+              <p className="text-sm text-gray-400 mt-1">
+                This hall doesn't have a floor plan image yet
+              </p>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>,
+    document.body
+  );
+});
+
 // Seat Map Modal Component - Visual Seat Layout View
 const SeatMapModal = memo(function SeatMapModal({ 
   isOpen, 
