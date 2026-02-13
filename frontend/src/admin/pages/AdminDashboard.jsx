@@ -10,6 +10,10 @@ import {
   TrendingUp,
   CheckCircle2,
   UserCheck,
+  LogIn,
+  LogOut,
+  AlertCircle,
+  Filter,
 } from 'lucide-react';
 import { adminDashboardAPI, adminActivityAPI } from '../api';
 
