@@ -99,6 +99,31 @@ const DeleteConfirmModal = ({ manager, onClose, onConfirm, isDeleting }) => {
 const ManagerProfileModal = ({ manager, onClose, onStatusChange }) => {
   const [showPassword, setShowPassword] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [activityLogs, setActivityLogs] = useState([]);
+  const [loadingActivity, setLoadingActivity] = useState(false);
+  const [activityDays, setActivityDays] = useState('30');
+
+  useEffect(() => {
+    if (manager?.user?.id) {
+      fetchManagerActivity();
+    }
+  }, [manager?.user?.id, activityDays]);
+
+  const fetchManagerActivity = async () => {
+    if (!manager?.user?.id) return;
+    setLoadingActivity(true);
+    try {
+      const data = await adminManagersAPI.getActivity(manager.user.id, { 
+        limit: 10,
+        days: parseInt(activityDays) || undefined
+      });
+      setActivityLogs(data.activities || []);
+    } catch (error) {
+      console.error('Failed to fetch activity:', error);
+    } finally {
+      setLoadingActivity(false);
+    }
+  };
 
   if (!manager) return null;
 
@@ -110,6 +135,24 @@ const ManagerProfileModal = ({ manager, onClose, onStatusChange }) => {
       navigator.clipboard.writeText(user.plain_password);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
+    }
+  };
+
+  const getActivityIcon = (type) => {
+    switch (type) {
+      case 'login': return <LogIn className="w-3 h-3" />;
+      case 'logout': return <LogOut className="w-3 h-3" />;
+      case 'login_failed': return <AlertCircle className="w-3 h-3" />;
+      default: return <Activity className="w-3 h-3" />;
+    }
+  };
+
+  const getActivityColor = (type) => {
+    switch (type) {
+      case 'login': return 'text-emerald-400 bg-emerald-500/20';
+      case 'logout': return 'text-slate-400 bg-slate-500/20';
+      case 'login_failed': return 'text-rose-400 bg-rose-500/20';
+      default: return 'text-indigo-400 bg-indigo-500/20';
     }
   };
 
