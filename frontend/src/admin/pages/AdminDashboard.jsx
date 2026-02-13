@@ -2,13 +2,11 @@ import React, { useState, useEffect } from 'react';
 import {
   Users,
   Building2,
-  TrendingUp,
   UserPlus,
   Activity,
   ArrowUpRight,
   ArrowDownRight,
   GraduationCap,
-  Armchair,
 } from 'lucide-react';
 import { adminDashboardAPI, adminActivityAPI } from '../api';
 
