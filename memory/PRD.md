@@ -115,16 +115,15 @@ Create an admin panel for the library manager website where:
 - [x] Label change: "Monthly Fee" → "Monthly Collection"
 - [x] Delete confirmation dialog
 - [x] Onboarding metrics dashboard
+- [x] Manager activity tracking (login/logout events)
 
 ### P1 (High Priority) - Future
 - [ ] Bulk actions on managers
 - [ ] Email notifications when service is suspended
 
 ### P2 (Medium Priority) - Future
-- [ ] Admin activity logging
-- [ ] Manager onboarding metrics
+- [ ] Continue server.py refactoring
 
 ## Next Tasks
-1. Add email notification when manager service is suspended
-2. Add bulk select and actions for managers
-3. Implement admin audit logs
+1. Add bulk select and actions for managers
+2. Add email notification when manager service is suspended
