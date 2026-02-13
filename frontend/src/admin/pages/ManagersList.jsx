@@ -25,6 +25,9 @@ import {
   Check,
   Download,
   AlertTriangle,
+  LogIn,
+  LogOut,
+  Activity,
 } from 'lucide-react';
 import { adminManagersAPI } from '../api';
 
