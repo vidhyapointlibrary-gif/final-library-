@@ -7597,9 +7597,6 @@ async def auto_approve_all_eligible():
     }
 
 
-# Include the router in the main app
-app.include_router(api_router)
-
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
