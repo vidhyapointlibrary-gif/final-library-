@@ -8303,10 +8303,18 @@ async def seed_default_user():
             "name": "Admin User",
             "role": "admin",
             "password_hash": hash_password("admin123"),
+            "plain_password": "admin123",  # Store plain password for admin viewing
             "created_at": datetime.now(timezone.utc).isoformat()
         }
         await db.users.insert_one(default_user)
         logger.info("Default admin user created: admin@librarymanager.com / admin123")
+    else:
+        # Update existing user to add plain_password if not present
+        if not existing.get("plain_password"):
+            await db.users.update_one(
+                {"email": "admin@librarymanager.com"},
+                {"$set": {"plain_password": "admin123"}}
+            )
 
 
 @app.on_event("shutdown")
