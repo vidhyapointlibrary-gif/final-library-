@@ -136,5 +136,15 @@ Create an admin panel for the library manager website where:
 - [ ] Continue server.py refactoring (students, payments, etc.)
 
 ## Next Tasks
-1. Add bulk select and actions for managers
-2. Add email notification when manager service is suspended
+1. Continue server.py refactoring (students, payments, seats, etc.)
+2. Add bulk select and actions for managers
+3. Add email notification when manager service is suspended
+
+## Recent Changes (Feb 13, 2026)
+### Mapping Button Fix
+- **Changed**: "Mapping" button in Seat Management now displays uploaded hall layout images only
+- **File Modified**: `/app/frontend/src/sections/seats/SeatManagement.jsx`
+- **New Component**: `HallLayoutImageModal` - Simple image viewer for uploaded floor plans
+- **Old Behavior**: Opened complex `SeatMapModal` with seat assignment functionality
+- **New Behavior**: Opens `HallLayoutImageModal` showing only the uploaded floor plan image
+- **Empty State**: Shows helpful message directing users to Settings → Seat Setup → Hall Management to upload images
