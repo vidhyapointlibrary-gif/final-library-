@@ -99,6 +99,52 @@ const ManagerProfileModal = ({ manager, onClose, onStatusChange }) => {
             </button>
           </div>
 
+          {/* Login Credentials Section */}
+          <div className="mb-6 bg-slate-900/50 rounded-xl p-4 border border-slate-700/50">
+            <h3 className="text-sm font-semibold text-white mb-3 flex items-center gap-2">
+              <Key className="w-4 h-4 text-amber-400" />
+              Login Credentials
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="text-slate-500 text-xs uppercase tracking-wide">Email</label>
+                <p className="text-white mt-1 flex items-center gap-2">
+                  <Mail className="w-4 h-4 text-slate-400" />
+                  {user.email}
+                </p>
+              </div>
+              <div>
+                <label className="text-slate-500 text-xs uppercase tracking-wide">Password</label>
+                <div className="flex items-center gap-2 mt-1">
+                  <div className="flex-1 flex items-center gap-2 bg-slate-800 rounded-lg px-3 py-2">
+                    <span className="text-white font-mono text-sm">
+                      {showPassword ? (user.plain_password || 'Not available') : '••••••••'}
+                    </span>
+                    <button
+                      onClick={() => setShowPassword(!showPassword)}
+                      className="p-1 hover:bg-slate-700 rounded transition-colors text-slate-400 hover:text-white"
+                      title={showPassword ? 'Hide password' : 'Show password'}
+                    >
+                      {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </button>
+                    {user.plain_password && (
+                      <button
+                        onClick={copyPassword}
+                        className="p-1 hover:bg-slate-700 rounded transition-colors text-slate-400 hover:text-white"
+                        title="Copy password"
+                      >
+                        {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                      </button>
+                    )}
+                  </div>
+                </div>
+                {!user.plain_password && (
+                  <p className="text-amber-400/70 text-xs mt-1">Password was set before tracking was enabled</p>
+                )}
+              </div>
+            </div>
+          </div>
+
           {/* Stats Grid */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
             <div className="bg-slate-900/50 rounded-xl p-4 text-center">
