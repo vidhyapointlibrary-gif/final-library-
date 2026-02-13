@@ -23,6 +23,7 @@ import {
   Key,
   Copy,
   Check,
+  Download,
 } from 'lucide-react';
 import { adminManagersAPI } from '../api';
 
