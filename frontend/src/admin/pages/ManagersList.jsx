@@ -310,6 +310,8 @@ const ManagersList = () => {
   const [pagination, setPagination] = useState({ skip: 0, limit: 10, total: 0 });
   const [selectedManager, setSelectedManager] = useState(null);
   const [loadingProfile, setLoadingProfile] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const fetchManagers = async () => {
     setLoading(true);
