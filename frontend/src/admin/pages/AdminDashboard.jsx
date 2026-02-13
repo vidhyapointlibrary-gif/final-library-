@@ -84,18 +84,31 @@ const AdminDashboard = () => {
   const [activities, setActivities] = useState([]);
   const [onboardingMetrics, setOnboardingMetrics] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [activityFilter, setActivityFilter] = useState({ type: '', days: '' });
+
+  const fetchActivities = async (filters = {}) => {
+    try {
+      const params = { limit: 20 };
+      if (filters.type) params.activity_type = filters.type;
+      if (filters.days) params.days = parseInt(filters.days);
+      
+      const data = await adminActivityAPI.getLogs(params);
+      setActivities(data.activities || data || []);
+    } catch (error) {
+      console.error('Failed to fetch activities:', error);
+    }
+  };
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const [statsData, activitiesData, metricsData] = await Promise.all([
+        const [statsData, metricsData] = await Promise.all([
           adminDashboardAPI.getStats(),
-          adminActivityAPI.getLogs(10),
           adminDashboardAPI.getOnboardingMetrics(),
         ]);
         setStats(statsData);
-        setActivities(activitiesData);
         setOnboardingMetrics(metricsData);
+        await fetchActivities();
       } catch (error) {
         console.error('Failed to fetch dashboard data:', error);
       } finally {
