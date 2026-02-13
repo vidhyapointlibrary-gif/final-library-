@@ -8286,6 +8286,10 @@ async def get_admin_activity_logs(
 # Remove duplicate router inclusion from earlier and keep only this one
 # which includes all routes
 
+# Mount the API router with all routes
+app.include_router(api_router)
+
+
 @app.on_event("startup")
 async def seed_default_user():
     """Create default admin user (no mock notifications)"""
