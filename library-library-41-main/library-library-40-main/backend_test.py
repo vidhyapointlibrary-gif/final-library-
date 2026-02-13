@@ -7,7 +7,7 @@ from datetime import datetime
 from typing import Dict, Any, Optional
 
 class LibManageAPITester:
-    def __init__(self, base_url="https://admin-dashboard-lib.preview.emergentagent.com"):
+    def __init__(self, base_url="https://library-mgmt-dash.preview.emergentagent.com"):
         self.base_url = base_url
         self.token = None
         self.tests_run = 0
