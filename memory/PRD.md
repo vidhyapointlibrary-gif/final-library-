@@ -82,6 +82,9 @@ Create an admin panel for the library manager website where:
 - [x] Managers list view
 - [x] Enable/disable services
 - [x] View manager passwords
+- [x] CSV export for managers list
+- [x] Fix manager profile stats (per-manager filtering)
+- [x] Label change: "Monthly Fee" → "Monthly Collection"
 
 ### P1 (High Priority) - Future
 - [ ] Manager deletion confirmation dialog
@@ -89,7 +92,6 @@ Create an admin panel for the library manager website where:
 - [ ] Email notifications when service is suspended
 
 ### P2 (Medium Priority) - Future
-- [ ] Export managers list to CSV
 - [ ] Admin activity logging
 - [ ] Manager onboarding metrics
 
