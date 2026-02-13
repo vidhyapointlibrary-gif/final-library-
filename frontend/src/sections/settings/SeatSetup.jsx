@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Building2,
   Plus,
@@ -9,11 +9,8 @@ import {
   Loader2,
   Armchair,
   Users,
-  CheckCircle2,
-  AlertCircle,
   Image,
   Upload,
-  Grid3X3,
   Eye,
 } from 'lucide-react';
 import { Button } from '../../components/ui/button';
