@@ -84,7 +84,7 @@ const AdminDashboard = () => {
       </div>
 
       {/* Stats Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <StatCard
           title="Total Library Managers"
           value={stats?.totalManagers || 0}
@@ -105,36 +105,6 @@ const AdminDashboard = () => {
           color="emerald"
           trend="+12%"
           trendUp={true}
-        />
-        <StatCard
-          title="Total Students"
-          value={stats?.totalStudents || 0}
-          icon={GraduationCap}
-          color="purple"
-          subValue={`${stats?.activeStudents || 0} active`}
-        />
-      </div>
-
-      {/* Secondary Stats */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <StatCard
-          title="Total Seats"
-          value={stats?.totalSeats || 0}
-          icon={Armchair}
-          color="cyan"
-          subValue={`${stats?.occupiedSeats || 0} occupied`}
-        />
-        <StatCard
-          title="Total Monthly Revenue"
-          value={`Rs ${(stats?.totalMonthlyRevenue || 0).toLocaleString()}`}
-          icon={TrendingUp}
-          color="amber"
-        />
-        <StatCard
-          title="Active Students"
-          value={stats?.activeStudents || 0}
-          icon={Activity}
-          color="emerald"
         />
       </div>
 
