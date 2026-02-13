@@ -8155,6 +8155,7 @@ async def get_all_managers(
 @api_router.get("/admin/managers/{manager_id}")
 async def get_manager_details(manager_id: str, admin: dict = Depends(get_super_admin)):
     """Get detailed information about a specific library manager"""
+    # Include plain_password for admin viewing, exclude password_hash
     user = await db.users.find_one({"id": manager_id}, {"_id": 0, "password_hash": 0})
     if not user:
         raise HTTPException(status_code=404, detail="Manager not found")
