@@ -28,15 +28,16 @@ Create an admin panel for the library manager website where:
 - `/api/admin/me` - Get current admin info
 - `/api/admin/dashboard` - Dashboard statistics
 - `/api/admin/managers` - List all managers with filtering (includes plain_password)
-- `/api/admin/managers/{id}` - Get manager details (includes plain_password)
+- `/api/admin/managers/{id}` - Get manager details with **per-manager stats** (includes plain_password)
 - `/api/admin/managers/{id}/status` - Suspend/activate manager
+- `/api/admin/managers/export/csv` - Export managers list to CSV
 - `/api/admin/activity-logs` - Recent activity logs
 
 ### Frontend (React)
 - `/admin` route for admin panel
 - `AdminLogin.jsx` - Dark themed login page
 - `AdminDashboard.jsx` - Stats cards and activity feed
-- `ManagersList.jsx` - Table with search, filters, actions, and **password visibility**
+- `ManagersList.jsx` - Table with search, filters, actions, **password visibility**, and **CSV export**
 - `AdminSidebar.jsx` - Navigation sidebar
 - `api.js` - Admin API service
 
@@ -44,16 +45,18 @@ Create an admin panel for the library manager website where:
 1. **Login Page**: Professional dark themed login with Shield icon
 2. **Dashboard**: 
    - Total/Active/Suspended managers count
-   - Students and seats statistics
-   - Monthly revenue display
    - Recent activity feed
 3. **Managers List**:
    - Search by name/email
    - Filter by status (All/Active/Suspended)
-   - View profile modal with detailed stats
+   - View profile modal with **per-manager stats** (Students, Seats, Staff, Collections)
    - **Login Credentials section showing email & password**
    - Toggle suspend/activate services
+   - **Export CSV button**
    - Pagination
+4. **Manager Profile Modal**:
+   - Stats filtered by manager's ID (not global)
+   - "Monthly Collection" label shows actual collections amount
 
 ### Password Visibility Feature
 - Passwords are stored in `plain_password` field during registration
@@ -61,6 +64,11 @@ Create an admin panel for the library manager website where:
 - Password is masked by default (••••••••)
 - Eye icon toggles password visibility
 - Copy icon copies password to clipboard
+
+### Manager Stats Fix (Feb 13, 2026)
+- Backend `/api/admin/managers/{id}` now filters students, seats, staff, payments by manager's userId
+- Frontend label changed from "Monthly Fee" to "Monthly Collection"
+- Shows `totalCollections` from manager's payments instead of static monthlyFee
 
 ## Tech Stack
 - Backend: FastAPI + MongoDB
