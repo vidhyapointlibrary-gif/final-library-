@@ -346,6 +346,15 @@ export default function StaffExpenseManagement({ onAddStaff, onViewStaffProfile,
                   <SelectItem value="December 2025">December 2025</SelectItem>
                 </SelectContent>
               </Select>
+              <Button 
+                variant="outline" 
+                className="bg-white border-orange-500 text-orange-500 hover:bg-orange-50 rounded-xl h-10"
+                onClick={onViewNetIncome}
+                data-testid="view-net-income-btn"
+              >
+                <TrendingUp className="w-4 h-4 mr-2" />
+                Net Income
+              </Button>
               <Button variant="outline" className="bg-white border-slate-200 rounded-xl h-10 hover:bg-slate-50">
                 <Download className="w-4 h-4 mr-2" />
                 Export
