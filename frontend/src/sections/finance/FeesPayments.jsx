@@ -313,15 +313,6 @@ export default function FeesPayments({ onAddReceipt, onViewOverdue, onViewReceip
         </div>
         <div className="flex flex-col sm:flex-row gap-2 sm:gap-3">
           <Button
-            variant="outline"
-            className="border-orange-500 text-orange-500 hover:bg-orange-50 w-full sm:w-auto justify-center"
-            onClick={onViewNetIncome}
-            data-testid="view-net-income-btn"
-          >
-            <TrendingUp className="w-4 h-4 mr-2" />
-            Net Income
-          </Button>
-          <Button
             className="bg-orange-500 hover:bg-orange-600 text-white w-full sm:w-auto justify-center"
             onClick={onAddReceipt}
             data-testid="add-receipt-btn"
