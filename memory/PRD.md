@@ -96,12 +96,21 @@ Create an admin panel for the library manager website where:
 ## Code Architecture
 ```
 /app/backend/
-├── server.py          # Main app (8400+ lines - needs further refactoring)
+├── server.py          # Main app with all routes (8500+ lines)
+├── models.py          # Pydantic models
+├── REFACTORING.md     # Refactoring guide and progress
 ├── routes/
-│   ├── deps.py        # Shared dependencies (db, auth helpers)
-│   └── admin.py       # NEW: Admin panel routes (modular)
-└── models.py          # Pydantic models
+│   ├── __init__.py    # Router exports
+│   ├── deps.py        # Shared dependencies (db, auth, JWT)
+│   ├── admin.py       # Admin panel routes (fully modular)
+│   └── auth.py        # Auth routes (created, ready for integration)
+└── uploads/           # File storage
 ```
+
+## Refactoring Progress
+- **Completed**: Admin routes (`routes/admin.py`), Auth routes (`routes/auth.py`)
+- **Remaining**: Students, Payments, Attendance, Seats, Staff, Halls, Dashboard, Library Profile
+- **Documentation**: See `/app/backend/REFACTORING.md` for detailed guide
 
 ## Prioritized Backlog
 
@@ -116,13 +125,14 @@ Create an admin panel for the library manager website where:
 - [x] Delete confirmation dialog
 - [x] Onboarding metrics dashboard
 - [x] Manager activity tracking (login/logout events)
+- [x] Begin server.py refactoring (admin.py, auth.py, deps.py)
 
 ### P1 (High Priority) - Future
 - [ ] Bulk actions on managers
 - [ ] Email notifications when service is suspended
 
 ### P2 (Medium Priority) - Future
-- [ ] Continue server.py refactoring
+- [ ] Continue server.py refactoring (students, payments, etc.)
 
 ## Next Tasks
 1. Add bulk select and actions for managers
