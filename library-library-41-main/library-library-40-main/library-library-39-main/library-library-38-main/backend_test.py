@@ -11,7 +11,7 @@ import sys
 import os
 
 class SeatManagementTester:
-    def __init__(self, base_url="https://library-system-v2.preview.emergentagent.com"):
+    def __init__(self, base_url="https://admin-dashboard-lib.preview.emergentagent.com"):
         self.base_url = base_url
         self.session = requests.Session()
         self.token = None
