@@ -53,7 +53,7 @@ const AdminLogin = ({ onLogin }) => {
           </div>
 
           {error && (
-            <div className="mb-4 p-3 bg-red-500/10 border border-red-500/30 rounded-lg">
+            <div className="mb-4 p-3 bg-red-500/10 border border-red-500/30 rounded-lg error" data-testid="login-error">
               <p className="text-red-400 text-sm">{error}</p>
             </div>
           )}
