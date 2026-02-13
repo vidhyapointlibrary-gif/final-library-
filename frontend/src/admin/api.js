@@ -91,6 +91,32 @@ export const adminManagersAPI = {
     const response = await adminApi.delete(`/admin/managers/${managerId}`);
     return response.data;
   },
+  
+  exportCSV: async (params = {}) => {
+    const response = await adminApi.get('/admin/managers/export/csv', {
+      params,
+      responseType: 'blob'
+    });
+    
+    // Create download link
+    const url = window.URL.createObjectURL(new Blob([response.data]));
+    const link = document.createElement('a');
+    link.href = url;
+    
+    // Get filename from response header or use default
+    const contentDisposition = response.headers['content-disposition'];
+    let filename = 'library_managers.csv';
+    if (contentDisposition) {
+      const match = contentDisposition.match(/filename=(.+)/);
+      if (match) filename = match[1];
+    }
+    
+    link.setAttribute('download', filename);
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.URL.revokeObjectURL(url);
+  },
 };
 
 export const adminActivityAPI = {
