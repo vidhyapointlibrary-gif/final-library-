@@ -8289,6 +8289,10 @@ async def get_admin_activity_logs(
     return activities[:limit]
 
 
+# Include admin routes (must be after all routes are defined)
+# Remove duplicate router inclusion from earlier and keep only this one
+# which includes all routes
+
 @app.on_event("startup")
 async def seed_default_user():
     """Create default admin user (no mock notifications)"""
