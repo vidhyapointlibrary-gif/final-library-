@@ -1,0 +1,140 @@
+{
+  "identity": {
+    "name": "LibManage - The Study Sanctuary",
+    "tone": "Warm, Focused, Academic, Serene",
+    "description": "A management system that feels like a quiet, well-lit reading room. Not a cold spreadsheet."
+  },
+  "typography": {
+    "headings": {
+      "family": "Manrope",
+      "weights": ["600", "700", "800"],
+      "usage": "All section headers, metrics, and large titles. Use tight tracking (-0.02em)."
+    },
+    "body": {
+      "family": "Public Sans",
+      "weights": ["400", "500"],
+      "usage": "General text, data tables, inputs. High legibility."
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "weights": ["400"],
+      "usage": "Transaction IDs, Seat Numbers."
+    }
+  },
+  "colors": {
+    "light": {
+      "background": "#F5F5F4",
+      "surface": "#FFFFFF",
+      "surface_highlight": "#FAF8F6",
+      "text_primary": "#1C1917",
+      "text_secondary": "#57534E",
+      "border": "#E7E5E4",
+      "primary": "#D97706",
+      "primary_foreground": "#FFFFFF",
+      "secondary": "#78716C",
+      "accent": "#F59E0B",
+      "success": "#10B981",
+      "danger": "#EF4444"
+    },
+    "dark": {
+      "background": "#0C0A09",
+      "surface": "#1C1917",
+      "surface_highlight": "#292524",
+      "text_primary": "#F5F5F4",
+      "text_secondary": "#A8A29E",
+      "border": "#44403C",
+      "primary": "#F59E0B",
+      "primary_foreground": "#000000",
+      "secondary": "#57534E",
+      "accent": "#D97706",
+      "success": "#059669",
+      "danger": "#DC2626"
+    }
+  },
+  "visual_enhancers": {
+    "radius": {
+      "sm": "rounded-md",
+      "md": "rounded-lg",
+      "lg": "rounded-xl",
+      "xl": "rounded-2xl",
+      "full": "rounded-full"
+    },
+    "shadows": {
+      "card": "shadow-[0_2px_8px_rgba(0,0,0,0.04)]",
+      "card_hover": "shadow-[0_8px_24px_rgba(0,0,0,0.08)]",
+      "float": "shadow-[0_12px_32px_rgba(0,0,0,0.12)]"
+    },
+    "textures": {
+      "paper_grain": "Use a subtle noise overlay on the main background to give a paper feel (opacity 0.03)."
+    }
+  },
+  "component_strategies": {
+    "buttons": {
+      "primary": "rounded-full bg-primary text-primary-foreground hover:bg-primary/90 font-medium px-6 py-2 shadow-sm hover:shadow-md transition-all active:scale-95",
+      "secondary": "rounded-full bg-white border border-border text-foreground hover:bg-stone-50 font-medium px-6 py-2 transition-all active:scale-95",
+      "ghost": "rounded-full hover:bg-stone-100 text-stone-600 hover:text-stone-900 px-4 py-2"
+    },
+    "cards": {
+      "default": "bg-surface border border-border rounded-xl p-6 shadow-card hover:border-stone-300 transition-colors",
+      "interactive": "bg-surface border border-border rounded-xl p-6 shadow-card cursor-pointer hover:-translate-y-1 hover:shadow-card_hover transition-all duration-300"
+    },
+    "inputs": {
+      "default": "rounded-lg border-border bg-stone-50 focus:bg-white focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all h-11 px-4"
+    },
+    "status_badges": {
+      "active": "bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-full px-2.5 py-0.5 text-xs font-semibold",
+      "pending": "bg-amber-100 text-amber-800 border border-amber-200 rounded-full px-2.5 py-0.5 text-xs font-semibold",
+      "expired": "bg-stone-100 text-stone-600 border border-stone-200 rounded-full px-2.5 py-0.5 text-xs font-semibold"
+    }
+  },
+  "layout_grids": {
+    "dashboard": "grid grid-cols-1 md:grid-cols-12 gap-6 p-6 md:p-8",
+    "dashboard_hero": "col-span-full md:col-span-8 lg:col-span-9",
+    "dashboard_sidebar": "col-span-full md:col-span-4 lg:col-span-3",
+    "stats_row": "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8",
+    "seat_grid": "grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10 gap-3 p-6 bg-stone-50 rounded-2xl border border-border border-dashed"
+  },
+  "motion": {
+    "page_transition": "initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.3, ease: 'easeOut' }}",
+    "hover_lift": "hover:-translate-y-1 transition-transform duration-200",
+    "stagger_children": {
+      "container": "variants={{ show: { transition: { staggerChildren: 0.05 } } }}",
+      "item": "variants={{ hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0 } }}"
+    }
+  },
+  "images": {
+    "login_bg": {
+      "url": "https://images.unsplash.com/photo-1597920940566-a77511f9327d?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "alt": "Library shelves warm wood",
+      "category": "background"
+    },
+    "dashboard_welcome": {
+      "url": "https://images.unsplash.com/photo-1741707596397-efaae09503b5?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "alt": "Students studying focused",
+      "category": "banner"
+    }
+  },
+  "universal_guidelines": [
+    "Use 'Manrope' for all numbers and headings to ensure data legibility.",
+    "Avoid pure black (#000000). Use Dark Charcoal (#0C0A09) for dark mode backgrounds.",
+    "For the Seat Management Grid: Use a 'Cinema Booking' style. Seats should be small, rounded squares (w-8 h-8 or w-10 h-10). Green = Available, Grey = Occupied, Amber = Selected.",
+    "Add 'data-testid' to every interactive element (buttons, inputs, cards).",
+    "Financial amounts must be formatted in Indian Rupee (₹) with proper locale (en-IN).",
+    "Use 'sonner' for all toast notifications. Do not use default browser alerts.",
+    "All cards must have a subtle border (`border-stone-200`) to define them against the soft background.",
+    "Layouts must be responsive. Use `hidden md:block` for complex tables on mobile; show 'Card Views' for mobile data instead.",
+    "DO NOT use gradients for backgrounds. Use flat colors or subtle noise textures."
+  ],
+  "accessibility": {
+    "contrast": "Ensure all text meets WCAG AA standards (4.5:1). Use Slate-700 or darker for body text on white.",
+    "focus": "All interactive elements must have a visible focus ring (`focus:ring-2 focus:ring-primary/20`).",
+    "touch_target": "Buttons on mobile must be at least 44px high."
+  },
+  "tech_stack": {
+    "icons": "lucide-react",
+    "charts": "recharts",
+    "components": "shadcn/ui (customized)",
+    "date_handling": "date-fns",
+    "animation": "framer-motion (if available) or tailwindcss-animate"
+  }
+}

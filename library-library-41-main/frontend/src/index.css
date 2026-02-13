@@ -1,0 +1,330 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm Light Theme - The Study Sanctuary */
+    --background: 30 6% 96%;
+    --foreground: 20 14% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 20 14% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 14% 10%;
+    --primary: 38 92% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 30 6% 90%;
+    --secondary-foreground: 20 14% 30%;
+    --muted: 30 6% 94%;
+    --muted-foreground: 25 5% 45%;
+    --accent: 38 92% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 30 6% 88%;
+    --input: 30 6% 92%;
+    --ring: 38 92% 50%;
+    --radius: 0.625rem;
+    
+    /* Chart colors */
+    --chart-1: 38 92% 50%;
+    --chart-2: 160 84% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight;
+  }
+  
+  /* Mono text for IDs, numbers */
+  .mono {
+    @apply font-mono;
+  }
+}
+
+@layer components {
+  /* Responsive container for main content */
+  .responsive-container {
+    @apply w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  /* Page wrapper with consistent padding */
+  .page-content {
+    @apply min-h-screen bg-stone-100 p-4 sm:p-6 lg:p-8;
+  }
+  
+  /* Card variants */
+  .card-default {
+    @apply bg-card border border-border rounded-xl p-4 sm:p-6 shadow-card transition-colors;
+  }
+  
+  .card-interactive {
+    @apply bg-card border border-border rounded-xl p-4 sm:p-6 shadow-card cursor-pointer 
+           hover:-translate-y-1 hover:shadow-card-hover hover:border-stone-300 
+           transition-all duration-300;
+  }
+  
+  .card-stat {
+    @apply bg-card border border-border rounded-xl p-4 sm:p-5 shadow-card 
+           hover:border-primary/30 transition-all duration-200;
+  }
+  
+  /* Button variants */
+  .btn-primary {
+    @apply rounded-full bg-primary text-primary-foreground font-medium px-6 py-2.5
+           shadow-sm hover:shadow-md hover:bg-primary/90 
+           active:scale-[0.98] transition-all duration-200;
+  }
+  
+  .btn-secondary {
+    @apply rounded-full bg-card border border-border text-foreground font-medium px-6 py-2.5
+           hover:bg-stone-50
+           active:scale-[0.98] transition-all duration-200;
+  }
+  
+  .btn-ghost {
+    @apply rounded-full text-muted-foreground hover:text-foreground 
+           hover:bg-stone-100 px-4 py-2 transition-colors;
+  }
+  
+  /* Status badges */
+  .badge-active {
+    @apply bg-emerald-100 text-emerald-800 border border-emerald-200 
+          
+           rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+  
+  .badge-pending {
+    @apply bg-amber-100 text-amber-800 border border-amber-200 
+          
+           rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+  
+  .badge-inactive {
+    @apply bg-stone-100 text-stone-600 border border-stone-200 
+          
+           rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+  
+  .badge-danger {
+    @apply bg-red-100 text-red-800 border border-red-200 
+          
+           rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+  
+  /* Input styles */
+  .input-default {
+    @apply rounded-lg border-border bg-stone-50 
+           focus:bg-white 
+           focus:ring-2 focus:ring-primary/20 focus:border-primary 
+           transition-all h-11 px-4;
+  }
+  
+  /* Seat grid cinema style */
+  .seat-grid {
+    @apply grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10 
+           gap-3 p-6 bg-stone-50 rounded-2xl 
+           border border-dashed border-stone-300;
+  }
+  
+  .seat-available {
+    @apply w-10 h-10 rounded-lg bg-emerald-500 hover:bg-emerald-600 
+           text-white text-xs font-medium cursor-pointer
+           flex items-center justify-center
+           hover:scale-105 active:scale-95 transition-all duration-150
+           shadow-sm hover:shadow-md;
+  }
+  
+  .seat-occupied {
+    @apply w-10 h-10 rounded-lg bg-stone-300 
+           text-stone-600 text-xs font-medium cursor-not-allowed
+           flex items-center justify-center opacity-70;
+  }
+  
+  .seat-reserved {
+    @apply w-10 h-10 rounded-lg bg-amber-400 
+           text-amber-900 text-xs font-medium cursor-pointer
+           flex items-center justify-center
+           hover:scale-105 active:scale-95 transition-all duration-150
+           animate-pulse-soft;
+  }
+  
+  .seat-selected {
+    @apply w-10 h-10 rounded-lg bg-primary 
+           text-primary-foreground text-xs font-bold cursor-pointer
+           flex items-center justify-center
+           ring-4 ring-primary/30 scale-110 transition-all duration-150;
+  }
+  
+  /* Bento grid dashboard - responsive */
+  .bento-grid {
+    @apply grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6;
+  }
+  
+  /* Stats row - responsive grid */
+  .stats-row {
+    @apply grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4;
+  }
+  
+  /* Responsive table container */
+  .table-container {
+    @apply bg-card border border-border rounded-xl overflow-hidden shadow-card;
+  }
+  
+  .table-scroll {
+    @apply overflow-x-auto -mx-4 sm:mx-0;
+  }
+  
+  .table-scroll table {
+    @apply min-w-[640px] sm:min-w-full;
+  }
+  
+  .table-header {
+    @apply bg-stone-50;
+  }
+  
+  .table-row-hover {
+    @apply hover:bg-stone-50 transition-colors;
+  }
+  
+  /* Skeleton loading */
+  .skeleton {
+    @apply bg-stone-200 animate-pulse rounded;
+  }
+  
+  /* Animation classes */
+  .animate-stagger-1 { animation-delay: 50ms; }
+  .animate-stagger-2 { animation-delay: 100ms; }
+  .animate-stagger-3 { animation-delay: 150ms; }
+  .animate-stagger-4 { animation-delay: 200ms; }
+  .animate-stagger-5 { animation-delay: 250ms; }
+  
+  /* Page wrapper with fade in */
+  .page-wrapper {
+    @apply animate-fade-in;
+  }
+  
+  /* Focus visible styles */
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 
+           focus-visible:ring-primary/50 focus-visible:ring-offset-2;
+  }
+}
+
+@layer utilities {
+  /* Currency formatting helper */
+  .currency {
+    @apply font-mono tabular-nums;
+  }
+  
+  /* Hide scrollbar but keep functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  /* Custom scrollbar */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--border));
+    border-radius: 3px;
+  }
+  
+  /* Glass morphism */
+  .glass {
+    @apply bg-white/80 backdrop-blur-xl;
+  }
+  
+  /* Gradient text */
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary to-amber-500 bg-clip-text text-transparent;
+  }
+  
+  /* Responsive text utilities */
+  .text-responsive-heading {
+    @apply text-xl sm:text-2xl lg:text-3xl;
+  }
+  
+  .text-responsive-subheading {
+    @apply text-base sm:text-lg;
+  }
+  
+  /* Responsive action bar */
+  .action-bar {
+    @apply flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 sm:gap-3;
+  }
+  
+  .action-bar > button,
+  .action-bar > a {
+    @apply w-full sm:w-auto justify-center;
+  }
+  
+  /* Responsive modal sizing */
+  .modal-responsive {
+    @apply w-[95vw] max-w-lg sm:max-w-xl md:max-w-2xl lg:max-w-4xl;
+  }
+  
+  .modal-responsive-sm {
+    @apply w-[95vw] max-w-md sm:max-w-lg;
+  }
+  
+  .modal-responsive-lg {
+    @apply w-[95vw] max-w-2xl sm:max-w-3xl lg:max-w-5xl xl:max-w-6xl;
+  }
+  
+  /* Hide on mobile, show on larger screens */
+  .hide-mobile {
+    @apply hidden sm:block;
+  }
+  
+  .show-mobile-only {
+    @apply block sm:hidden;
+  }
+  
+  /* Responsive spacing */
+  .section-spacing {
+    @apply mb-4 sm:mb-6 lg:mb-8;
+  }
+  
+  /* Responsive grid gap */
+  .grid-responsive {
+    @apply gap-3 sm:gap-4 lg:gap-6;
+  }
+}
+
+/* Custom wrapper for debugging */
+[data-debug-wrapper="true"] {
+  display: contents !important;
+}

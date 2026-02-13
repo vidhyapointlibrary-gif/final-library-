@@ -1,0 +1,116 @@
+{
+  "summary": {
+    "total_tests": 15,
+    "passed_tests": 14,
+    "failed_tests": 1,
+    "success_rate": 93.33333333333333,
+    "timestamp": "2026-02-11T06:24:36.805743"
+  },
+  "test_results": [
+    {
+      "test": "Login",
+      "status": "PASS",
+      "message": "Successfully authenticated as admin",
+      "details": {},
+      "timestamp": "2026-02-11T06:24:36.595253"
+    },
+    {
+      "test": "GET /seats",
+      "status": "PASS",
+      "message": "Retrieved 25 seats",
+      "details": {},
+      "timestamp": "2026-02-11T06:24:36.614195"
+    },
+    {
+      "test": "Seat Data Available",
+      "status": "PASS",
+      "message": "Using seat T-01 for testing",
+      "details": {},
+      "timestamp": "2026-02-11T06:24:36.614228"
+    },
+    {
+      "test": "POST /seats/sync",
+      "status": "PASS",
+      "message": "Synchronized: updated 4, created 0",
+      "details": {},
+      "timestamp": "2026-02-11T06:24:36.632850"
+    },
+    {
+      "test": "POST /seats/cleanup-duplicates",
+      "status": "PASS",
+      "message": "Cleaned up 0 duplicates",
+      "details": {},
+      "timestamp": "2026-02-11T06:24:36.647935"
+    },
+    {
+      "test": "GET /seat-assignments",
+      "status": "PASS",
+      "message": "Retrieved 4 assignments",
+      "details": {},
+      "timestamp": "2026-02-11T06:24:36.662589"
+    },
+    {
+      "test": "Active Assignment Found",
+      "status": "PASS",
+      "message": "Found assignment ccb98c15-59f1-4961-bdc1-e9e98f2e7028",
+      "details": {},
+      "timestamp": "2026-02-11T06:24:36.662620"
+    },
+    {
+      "test": "GET /students",
+      "status": "PASS",
+      "message": "Retrieved 4 active students",
+      "details": {},
+      "timestamp": "2026-02-11T06:24:36.686434"
+    },
+    {
+      "test": "Student Data Available",
+      "status": "PASS",
+      "message": "Using student Test Waiting Student (ID: a7902462-cef0-4a4a-9cfb-6d2877d953d1)",
+      "details": {},
+      "timestamp": "2026-02-11T06:24:36.686467"
+    },
+    {
+      "test": "GET /reminders",
+      "status": "PASS",
+      "message": "Retrieved 7 reminders",
+      "details": {},
+      "timestamp": "2026-02-11T06:24:36.701089"
+    },
+    {
+      "test": "Pending Request Found",
+      "status": "PASS",
+      "message": "Found change_seat request ID: c32a25b6-5dcf-42de-b36d-ee0d151b28ea",
+      "details": {},
+      "timestamp": "2026-02-11T06:24:36.701119"
+    },
+    {
+      "test": "Approve Request",
+      "status": "FAIL",
+      "message": "Approval failed with status No response",
+      "details": {},
+      "timestamp": "2026-02-11T06:24:36.713375"
+    },
+    {
+      "test": "GET /waitlist",
+      "status": "PASS",
+      "message": "Retrieved 0 waitlist entries",
+      "details": {},
+      "timestamp": "2026-02-11T06:24:36.728710"
+    },
+    {
+      "test": "Create Waitlist Entry",
+      "status": "PASS",
+      "message": "Successfully created waitlist entry",
+      "details": {},
+      "timestamp": "2026-02-11T06:24:36.782871"
+    },
+    {
+      "test": "Data Consistency",
+      "status": "PASS",
+      "message": "Seat status and assignments are consistent",
+      "details": {},
+      "timestamp": "2026-02-11T06:24:36.805551"
+    }
+  ]
+}

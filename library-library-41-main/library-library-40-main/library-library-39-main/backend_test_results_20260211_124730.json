@@ -1,0 +1,68 @@
+{
+  "summary": {
+    "total_tests": 8,
+    "passed_tests": 7,
+    "failed_tests": 1,
+    "success_rate": 87.5,
+    "timestamp": "2026-02-11T12:47:30.555323",
+    "test_url": "https://library-system-v2.preview.emergentagent.com"
+  },
+  "test_results": [
+    {
+      "test": "API Health",
+      "status": "PASS",
+      "message": "API is running - LibraryManager API is running v1.0.0",
+      "details": {},
+      "timestamp": "2026-02-11T12:47:30.157843"
+    },
+    {
+      "test": "Login Success (admin@librarymanager.com)",
+      "status": "PASS",
+      "message": "Authenticated as Admin User (admin)",
+      "details": {},
+      "timestamp": "2026-02-11T12:47:30.393031"
+    },
+    {
+      "test": "Auth Me",
+      "status": "PASS",
+      "message": "Retrieved user info: Admin User (admin@librarymanager.com) - admin",
+      "details": {},
+      "timestamp": "2026-02-11T12:47:30.405457"
+    },
+    {
+      "test": "Dashboard Stats",
+      "status": "FAIL",
+      "message": "Dashboard endpoint /dashboard failed - status No response",
+      "details": {},
+      "timestamp": "2026-02-11T12:47:30.417777"
+    },
+    {
+      "test": "Dashboard Stats",
+      "status": "PASS",
+      "message": "Dashboard endpoint accessible, data structure: ['stats', 'feeOverview', 'feeBreakdown', 'currentMonth', 'expenseDistribution']",
+      "details": {},
+      "timestamp": "2026-02-11T12:47:30.473450"
+    },
+    {
+      "test": "Students Data",
+      "status": "PASS",
+      "message": "Students endpoint accessible but no students found",
+      "details": {},
+      "timestamp": "2026-02-11T12:47:30.489540"
+    },
+    {
+      "test": "Seats Data",
+      "status": "PASS",
+      "message": "Seats endpoint accessible but no seats found",
+      "details": {},
+      "timestamp": "2026-02-11T12:47:30.502634"
+    },
+    {
+      "test": "Navigation Endpoints",
+      "status": "PASS",
+      "message": "Accessible: Staff Management (0 items), Payments/Finance (0 items), Halls Management (0 items)...",
+      "details": {},
+      "timestamp": "2026-02-11T12:47:30.555143"
+    }
+  ]
+}
