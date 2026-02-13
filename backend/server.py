@@ -6451,10 +6451,6 @@ async def get_holidays_summary(
     }
 
 
-# Mount the API router with /api prefix
-app.include_router(api_router)
-
-
 @api_router.post("/fee-reminders/send-bulk")
 async def send_bulk_fee_reminders(reminder_ids: List[str]):
     """Send multiple fee reminders at once"""
