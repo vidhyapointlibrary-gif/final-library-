@@ -8240,19 +8240,19 @@ async def get_manager_details(manager_id: str, admin: dict = Depends(get_super_a
     # Get library profile
     profile = await db.library_profiles.find_one({"userId": manager_id}, {"_id": 0})
     
-    # Get student count
-    student_count = await db.students.count_documents({})
-    active_students = await db.students.count_documents({"status": "Active"})
+    # Get student count for this specific manager
+    student_count = await db.students.count_documents({"userId": manager_id})
+    active_students = await db.students.count_documents({"userId": manager_id, "status": "Active"})
     
-    # Get seat count
-    seat_count = await db.seats.count_documents({})
-    occupied_seats = await db.seats.count_documents({"status": "occupied"})
+    # Get seat count for this specific manager
+    seat_count = await db.seats.count_documents({"userId": manager_id})
+    occupied_seats = await db.seats.count_documents({"userId": manager_id, "status": "occupied"})
     
-    # Get staff count
-    staff_count = await db.staff.count_documents({})
+    # Get staff count for this specific manager
+    staff_count = await db.staff.count_documents({"userId": manager_id})
     
-    # Get payment stats
-    payments = await db.payments.find({}, {"_id": 0, "amountPaid": 1}).to_list(10000)
+    # Get payment stats for this specific manager
+    payments = await db.payments.find({"userId": manager_id}, {"_id": 0, "amountPaid": 1}).to_list(10000)
     total_collections = sum(p.get("amountPaid", 0) for p in payments)
     
     return {

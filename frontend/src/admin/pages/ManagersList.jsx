@@ -212,8 +212,8 @@ const ManagerProfileModal = ({ manager, onClose, onStatusChange }) => {
                   <p className="text-white mt-1">{libraryProfile.address || '-'}</p>
                 </div>
                 <div>
-                  <label className="text-slate-500 text-xs uppercase tracking-wide">Monthly Fee</label>
-                  <p className="text-white mt-1">Rs {libraryProfile.monthlyFee || 0}</p>
+                  <label className="text-slate-500 text-xs uppercase tracking-wide">Monthly Collection</label>
+                  <p className="text-white mt-1">Rs {(stats?.totalCollections || 0).toLocaleString()}</p>
                 </div>
                 <div>
                   <label className="text-slate-500 text-xs uppercase tracking-wide">Total Seats</label>
