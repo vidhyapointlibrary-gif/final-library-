@@ -24,8 +24,76 @@ import {
   Copy,
   Check,
   Download,
+  AlertTriangle,
 } from 'lucide-react';
 import { adminManagersAPI } from '../api';
+
+// Delete Confirmation Modal
+const DeleteConfirmModal = ({ manager, onClose, onConfirm, isDeleting }) => {
+  if (!manager) return null;
+
+  return (
+    <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={onClose}>
+      <div 
+        className="bg-slate-800 border border-slate-700 rounded-2xl w-full max-w-md overflow-hidden"
+        onClick={e => e.stopPropagation()}
+      >
+        <div className="p-6">
+          <div className="flex items-center justify-center w-16 h-16 mx-auto mb-4 rounded-full bg-rose-500/20">
+            <AlertTriangle className="w-8 h-8 text-rose-400" />
+          </div>
+          
+          <h2 className="text-xl font-bold text-white text-center mb-2">Delete Manager</h2>
+          <p className="text-slate-400 text-center mb-6">
+            Are you sure you want to permanently delete <span className="text-white font-semibold">{manager.name}</span>?
+            This action cannot be undone.
+          </p>
+          
+          <div className="bg-slate-900/50 rounded-xl p-4 mb-6">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full flex items-center justify-center text-white font-semibold">
+                {manager.name?.charAt(0)?.toUpperCase() || '?'}
+              </div>
+              <div>
+                <p className="text-white font-medium">{manager.name}</p>
+                <p className="text-slate-400 text-sm">{manager.email}</p>
+              </div>
+            </div>
+          </div>
+          
+          <div className="flex gap-3">
+            <button
+              onClick={onClose}
+              disabled={isDeleting}
+              className="flex-1 px-4 py-2.5 bg-slate-700 hover:bg-slate-600 text-white rounded-xl font-medium transition-colors disabled:opacity-50"
+              data-testid="cancel-delete-btn"
+            >
+              Cancel
+            </button>
+            <button
+              onClick={() => onConfirm(manager.id)}
+              disabled={isDeleting}
+              className="flex-1 px-4 py-2.5 bg-rose-500 hover:bg-rose-600 text-white rounded-xl font-medium transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+              data-testid="confirm-delete-btn"
+            >
+              {isDeleting ? (
+                <>
+                  <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                  Deleting...
+                </>
+              ) : (
+                <>
+                  <Trash2 className="w-4 h-4" />
+                  Delete
+                </>
+              )}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
 
 // Manager Profile Modal
 const ManagerProfileModal = ({ manager, onClose, onStatusChange }) => {
