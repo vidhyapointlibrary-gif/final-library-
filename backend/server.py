@@ -8436,36 +8436,112 @@ async def delete_manager(manager_id: str, admin: dict = Depends(get_super_admin)
 @api_router.get("/admin/activity-logs")
 async def get_admin_activity_logs(
     limit: int = Query(50, ge=1, le=200),
+    skip: int = Query(0, ge=0),
+    manager_id: Optional[str] = Query(None, description="Filter by manager ID"),
+    activity_type: Optional[str] = Query(None, description="Filter by type: login, logout, login_failed"),
+    days: Optional[int] = Query(None, description="Filter by last N days"),
     admin: dict = Depends(get_super_admin)
 ):
-    """Get recent activity across all libraries"""
-    # Get recent user logins (simulated from users collection)
-    users = await db.users.find({}, {"_id": 0, "password_hash": 0}).sort("created_at", -1).limit(limit).to_list(limit)
+    """Get activity logs with configurable filters"""
+    query = {}
     
+    # Filter by manager
+    if manager_id:
+        query["userId"] = manager_id
+    
+    # Filter by activity type
+    if activity_type:
+        query["type"] = activity_type
+    
+    # Filter by date range
+    if days:
+        start_date = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
+        query["timestamp"] = {"$gte": start_date}
+    
+    # Get total count for pagination
+    total = await db.activity_logs.count_documents(query)
+    
+    # Get logs from activity_logs collection
+    logs = await db.activity_logs.find(query, {"_id": 0}).sort("timestamp", -1).skip(skip).limit(limit).to_list(limit)
+    
+    # Format logs for frontend
     activities = []
-    for user in users:
+    for log in logs:
         activities.append({
-            "id": user.get("id"),
-            "type": "registration",
-            "message": f"{user.get('name', 'Unknown')} registered",
-            "email": user.get("email"),
-            "timestamp": user.get("created_at")
+            "id": log.get("id"),
+            "userId": log.get("userId"),
+            "userName": log.get("userName", "Unknown"),
+            "userEmail": log.get("userEmail"),
+            "type": log.get("type"),
+            "action": log.get("action"),
+            "details": log.get("details", {}),
+            "timestamp": log.get("timestamp")
         })
     
-    # Get recent students
-    recent_students = await db.students.find({}, {"_id": 0}).sort("created_at", -1).limit(20).to_list(20)
-    for student in recent_students:
-        activities.append({
-            "id": student.get("id"),
-            "type": "student_added",
-            "message": f"New student: {student.get('name', 'Unknown')}",
-            "timestamp": student.get("created_at")
-        })
+    # If no activity logs exist yet, fall back to registration data
+    if not activities and not manager_id and not activity_type:
+        users = await db.users.find({}, {"_id": 0, "password_hash": 0}).sort("created_at", -1).limit(limit).to_list(limit)
+        for user in users:
+            activities.append({
+                "id": user.get("id"),
+                "userId": user.get("id"),
+                "userName": user.get("name", "Unknown"),
+                "userEmail": user.get("email"),
+                "type": "registration",
+                "action": f"{user.get('name', 'Unknown')} registered",
+                "details": {},
+                "timestamp": user.get("created_at")
+            })
     
-    # Sort by timestamp
-    activities.sort(key=lambda x: x.get("timestamp", ""), reverse=True)
+    return {
+        "activities": activities,
+        "total": total if logs else len(activities),
+        "skip": skip,
+        "limit": limit
+    }
+
+
+@api_router.get("/admin/managers/{manager_id}/activity")
+async def get_manager_activity(
+    manager_id: str,
+    limit: int = Query(20, ge=1, le=100),
+    skip: int = Query(0, ge=0),
+    days: Optional[int] = Query(None, description="Filter by last N days"),
+    admin: dict = Depends(get_super_admin)
+):
+    """Get activity logs for a specific manager"""
+    # Verify manager exists
+    manager = await db.users.find_one({"id": manager_id})
+    if not manager:
+        raise HTTPException(status_code=404, detail="Manager not found")
     
-    return activities[:limit]
+    query = {"userId": manager_id}
+    
+    # Filter by date range
+    if days:
+        start_date = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
+        query["timestamp"] = {"$gte": start_date}
+    
+    # Get total count
+    total = await db.activity_logs.count_documents(query)
+    
+    # Get logs
+    logs = await db.activity_logs.find(query, {"_id": 0}).sort("timestamp", -1).skip(skip).limit(limit).to_list(limit)
+    
+    activities = [{
+        "id": log.get("id"),
+        "type": log.get("type"),
+        "action": log.get("action"),
+        "details": log.get("details", {}),
+        "timestamp": log.get("timestamp")
+    } for log in logs]
+    
+    return {
+        "activities": activities,
+        "total": total,
+        "managerName": manager.get("name"),
+        "managerEmail": manager.get("email")
+    }
 
 
 # Include admin routes (must be after all routes are defined)
