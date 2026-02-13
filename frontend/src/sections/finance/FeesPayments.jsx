@@ -38,7 +38,7 @@ const getStatusColor = (status) => {
   }
 };
 
-export default function FeesPayments({ onAddReceipt, onViewOverdue, onViewReceiptDetails, onViewFeeReminders, onEditReceipt, onViewNetIncome }) {
+export default function FeesPayments({ onAddReceipt, onViewOverdue, onViewReceiptDetails, onViewFeeReminders, onEditReceipt }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [payments, setPayments] = useState([]);
   const [allPayments, setAllPayments] = useState([]);
