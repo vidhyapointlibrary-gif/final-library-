@@ -2728,20 +2728,11 @@ export default function SeatManagement({ onBookSeat }) {
         refreshData={() => fetchData(true)}
       />
       
-      {/* Seat Map Modal */}
-      <SeatMapModal
+      {/* Hall Layout Image Modal */}
+      <HallLayoutImageModal
         isOpen={showMappingModal}
         onClose={() => setShowMappingModal(false)}
-        seats={seats}
-        assignments={assignments}
         halls={halls}
-        onSeatClick={(seat, seatAssigns) => {
-          setShowMappingModal(false);
-          setSelectedSeat(seat);
-          setSelectedSeatAssignments(seatAssigns);
-          setShowSeatModal(true);
-        }}
-        timeSlotSettings={timeSlotSettings}
       />
     </div>
   );
