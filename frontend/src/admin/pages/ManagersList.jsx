@@ -28,10 +28,21 @@ import { adminManagersAPI } from '../api';
 
 // Manager Profile Modal
 const ManagerProfileModal = ({ manager, onClose, onStatusChange }) => {
+  const [showPassword, setShowPassword] = useState(false);
+  const [copied, setCopied] = useState(false);
+
   if (!manager) return null;
 
   const { user, libraryProfile, stats } = manager;
   const isActive = user.status !== 'suspended';
+
+  const copyPassword = () => {
+    if (user.plain_password) {
+      navigator.clipboard.writeText(user.plain_password);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
+  };
 
   return (
     <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={onClose}>
